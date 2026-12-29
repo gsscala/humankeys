@@ -20,8 +20,9 @@ const people = await decodeLibrary(await readFile(at("../assets/typing.bin")));
 let page = await readFile(at("../index.html"), "utf8");
 const text = page.match(/<textarea[^>]*>([^<]*)/)[1];
 const wpm = Number(page.match(/type="range"[^>]* value="(\d+)"/)[1]);
+const typos = Number(page.match(/name="typos" value="(\d+)" checked/)[1]);
 
-const typing = generate(people, text, { wpm, rng: new Rng(seeded(8)) });
+const typing = generate(people, text, { wpm, typos, rng: new Rng(seeded(14)) });
 const fixed = fixedDelay(text, typing.strokes);
 const seconds = Math.max(...typing.strokes.map(({ up }) => up)) + 1;
 const parts = {
