@@ -11,6 +11,10 @@ typing, so keys overlap, common letter pairs come out faster, and typos can be m
 corrected. It is pure Python, has no dependencies, and takes about 0.15 milliseconds per
 key.
 
+**Want to control a browser or a desktop?** Use
+[humanhands](https://humanhands.gsscala.com). It moves, clicks, scrolls, and types with
+humankeys and [humanpath](https://humanpath.gsscala.com).
+
 [Website and live demo](https://humankeys.gsscala.com) |
 [Benchmark](https://github.com/gsscala/humankeys/tree/main/benchmark) |
 [Changelog](https://github.com/gsscala/humankeys/blob/main/CHANGELOG.md)
