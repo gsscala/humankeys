@@ -9,19 +9,22 @@
 <style>
 @font-face { font-family: "Recursive Casual"; src: url("https://humankeys.gsscala.com/assets/fonts/recursive-casual.woff2") format("woff2"); font-weight: 800; }
 @font-face { font-family: "Recursive Sans"; src: url("https://humankeys.gsscala.com/assets/fonts/recursive-sans.woff2") format("woff2"); font-weight: 400 700; }
-body { display: grid; align-content: center; min-height: 100vh; margin: 0; padding: 2rem max(1.25rem, 8vw); box-sizing: border-box; background: #f7d154; color: #2b1230; font: 1.125rem/1.55 "Recursive Sans", sans-serif; }
-h1 { max-width: 12ch; margin: 0; font: 800 clamp(2.5rem, 1.4rem + 4.2vw, 5rem)/1 "Recursive Casual", "Trebuchet MS", sans-serif; letter-spacing: -0.025em; }
+:root { color-scheme: dark; --hero: #423106; --ink: #f1e6f3; --title: #f7d154; --pink: #ff78b0; --on-pink: #2b1230; --mark: #8a6f22; }
+:root[data-theme="light"] { color-scheme: light; --hero: #f7d154; --ink: #2b1230; --title: #2b1230; --pink: #b80058; --on-pink: #fff; --mark: #fff; }
+body { display: grid; align-content: center; min-height: 100vh; margin: 0; padding: 2rem max(1.25rem, 8vw); box-sizing: border-box; background: var(--hero); color: var(--ink); font: 1.125rem/1.55 "Recursive Sans", sans-serif; }
+h1 { color: var(--title); max-width: 12ch; margin: 0; font: 800 clamp(2.5rem, 1.4rem + 4.2vw, 5rem)/1 "Recursive Casual", "Trebuchet MS", sans-serif; letter-spacing: -0.025em; }
 p { max-width: 26rem; margin: 1.25rem 0 0; }
 a { color: inherit; text-underline-offset: 0.2em; }
-a:focus-visible { outline: 3px solid #b80058; outline-offset: 3px; }
+a:focus-visible { outline: 3px solid var(--pink); outline-offset: 3px; }
 svg { width: min(36rem, 100%); margin-top: 2rem; }
 </style>
+<script>try { document.documentElement.dataset.theme = localStorage.getItem("theme") ?? "dark"; } catch { /* Stays dark. */ }</script>
 </head>
 <body>
 <main>
   <h1>This key types nothing</h1>
   <p>There is no page at this address. Go to the <a href="https://humankeys.gsscala.com/">humankeys home page</a>.</p>
-  <svg viewBox="0 0 312.8 180" aria-hidden="true"><path d="M97.8 0H120.0V180H97.8z" fill="#fff" opacity=".8"/><path d="M173.6 0H182.7V180H173.6z" fill="#fff" opacity=".8"/><path d="M288.7 0H302.8V180H288.7z" fill="#fff" opacity=".8"/><g fill="#b80058"><rect x="0.0" y="100" width="29.5" height="20" rx="4"/><rect x="57.1" y="140" width="22.4" height="20" rx="4"/><rect x="82.7" y="60" width="44.4" height="20" rx="4"/><rect x="97.8" y="80" width="22.1" height="20" rx="4"/><rect x="146.1" y="60" width="36.5" height="20" rx="4"/><rect x="173.6" y="140" width="25.6" height="20" rx="4"/><rect x="220.3" y="100" width="16.5" height="20" rx="4"/><rect x="260.7" y="100" width="42.1" height="20" rx="4"/><rect x="288.7" y="40" width="24.1" height="20" rx="4"/></g><g fill="#fff" font-family="monospace" font-size="15" text-anchor="middle"><text x="14.7" y="114.5">n</text><text x="68.3" y="154.5">o</text><text x="104.9" y="74.5">t</text><text x="164.4" y="74.5">f</text><text x="186.4" y="154.5">o</text><text x="228.6" y="114.5">u</text><text x="281.7" y="114.5">n</text><text x="300.8" y="54.5">d</text></g></svg>
+  <svg viewBox="0 0 312.8 180" aria-hidden="true"><path d="M97.8 0H120.0V180H97.8z" style="fill:var(--mark)" opacity=".8"/><path d="M173.6 0H182.7V180H173.6z" style="fill:var(--mark)" opacity=".8"/><path d="M288.7 0H302.8V180H288.7z" style="fill:var(--mark)" opacity=".8"/><g style="fill:var(--pink)"><rect x="0.0" y="100" width="29.5" height="20" rx="4"/><rect x="57.1" y="140" width="22.4" height="20" rx="4"/><rect x="82.7" y="60" width="44.4" height="20" rx="4"/><rect x="97.8" y="80" width="22.1" height="20" rx="4"/><rect x="146.1" y="60" width="36.5" height="20" rx="4"/><rect x="173.6" y="140" width="25.6" height="20" rx="4"/><rect x="220.3" y="100" width="16.5" height="20" rx="4"/><rect x="260.7" y="100" width="42.1" height="20" rx="4"/><rect x="288.7" y="40" width="24.1" height="20" rx="4"/></g><g style="fill:var(--on-pink)" font-family="monospace" font-size="15" text-anchor="middle"><text x="14.7" y="114.5">n</text><text x="68.3" y="154.5">o</text><text x="104.9" y="74.5">t</text><text x="164.4" y="74.5">f</text><text x="186.4" y="154.5">o</text><text x="228.6" y="114.5">u</text><text x="281.7" y="114.5">n</text><text x="300.8" y="54.5">d</text></g></svg>
 </main>
 </body>
 </html>

@@ -7,7 +7,7 @@
 <meta name="description" content="A pure Python package that generates human-like typing from 354,122 real recorded keystrokes. Type a sentence in your browser and compare it with your own.">
 <link rel="canonical" href="https://humankeys.gsscala.com/">
 <meta name="author" content="gsscala">
-<meta name="theme-color" content="#f7d154">
+<meta name="theme-color" content="#423106">
 <meta property="og:type" content="website">
 <meta property="og:site_name" content="humankeys">
 <meta property="og:title" content="Human-like typing, made from real keystrokes">
@@ -25,6 +25,7 @@
 <link rel="preload" href="assets/fonts/recursive-sans.woff2" as="font" type="font/woff2" crossorigin>
 <link rel="preload" href="assets/fonts/recursive-mono.woff2" as="font" type="font/woff2" crossorigin>
 <link rel="stylesheet" href="style.css">
+<script src="theme.js"></script>
 <script type="module" src="page.js"></script>
 </head>
 <body>
@@ -45,6 +46,7 @@
       <a href="#comparison">Comparison</a>
       <a href="#usage">Usage</a>
       <a href="https://github.com/gsscala/humankeys">GitHub</a>
+      <button type="button" class="theme" hidden>Light theme</button>
     </nav>
   </header>
 
@@ -118,7 +120,7 @@
       </div>
     </div>
     <div class="legend">
-      <p>A bar is as long as its key was held. A white band means that two keys were down at once.</p>
+      <p>A bar is as long as its key was held. A lighter band means that two keys were down at once.</p>
       <p class="status" role="status"></p>
     </div>
     <noscript><p class="legend">With JavaScript on, you can have any text typed here and compare your own typing.</p></noscript>
