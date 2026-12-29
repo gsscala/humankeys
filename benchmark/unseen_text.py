@@ -1,6 +1,9 @@
 # /// script
 # requires-python = ">=3.10"
-# dependencies = ["numpy", "scikit-learn"]
+# dependencies = ["humankeys", "numpy", "scikit-learn"]
+#
+# [tool.uv.sources]
+# humankeys = { path = "..", editable = true }
 # ///
 """Score humankeys on people and texts that are both missing from its library.
 
@@ -15,8 +18,6 @@ from __future__ import annotations
 
 import argparse
 import random
-import tempfile
-from pathlib import Path
 
 import numpy as np
 from build_library import build
@@ -25,7 +26,7 @@ from recordings import clean_passages, load_keyrecs
 from score import separability
 
 import humankeys
-from humankeys import library
+from humankeys.library import pick, read_library
 
 PARTS = 4  # Everybody is tested with a library made from the other parts.
 PASSAGES = 14  # Per person.
@@ -58,15 +59,12 @@ def main() -> None:
         rng = random.Random(seed)
         fake = []
         for content, test in zip(libraries, tests, strict=True):
-            with tempfile.TemporaryDirectory() as folder:
-                library._PATH = Path(folder) / "typing.bin"
-                library._PATH.write_bytes(content)
-                library.load_library.cache_clear()
-                library.load_library()
+            people = read_library(content)
             for _, passage in test:
                 text = "".join(stroke.key for stroke in passage)
                 wpm = words_per_minute(passage)
-                fake.append(humankeys.generate(text, wpm=wpm, rng=rng))
+                person = pick(people, wpm, rng)
+                fake.append(humankeys.generate(text, wpm=wpm, person=person, rng=rng))
         scores.append(separability(real, fake, users))
         auc, low, high = scores[-1]
         print(f"seed {seed}: {auc:.3f} [{low:.3f}, {high:.3f}]", flush=True)

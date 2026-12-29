@@ -2,8 +2,9 @@
 
 from importlib.metadata import PackageNotFoundError, version
 
+from .keystrokes import Event, Keystroke, Typing
 from .library import Person
-from .typist import Event, Keystroke, Typing, choose_person, generate
+from .typist import choose_person, generate
 
 try:
     __version__ = version("humankeys")

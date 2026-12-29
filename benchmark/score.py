@@ -1,6 +1,9 @@
 # /// script
 # requires-python = ">=3.10"
-# dependencies = ["numpy", "scikit-learn"]
+# dependencies = ["humankeys", "numpy", "scikit-learn"]
+#
+# [tool.uv.sources]
+# humankeys = { path = "..", editable = true }
 # ///
 """Measure how easily a classifier tells a generator from real people.
 

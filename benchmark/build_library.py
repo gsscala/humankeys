@@ -1,6 +1,9 @@
 # /// script
 # requires-python = ">=3.10"
-# dependencies = ["numpy"]
+# dependencies = ["humankeys", "numpy"]
+#
+# [tool.uv.sources]
+# humankeys = { path = "..", editable = true }
 # ///
 """Rebuild the library of recorded typing bundled with humankeys.
 
@@ -15,37 +18,48 @@ from __future__ import annotations
 
 import argparse
 import json
-import sys
 import zlib
+from itertools import pairwise
 from pathlib import Path
+from typing import NamedTuple
 
 import numpy as np
-
-ROOT = Path(__file__).parents[1]
-sys.path.insert(0, str(ROOT / "src"))
-
-import itertools
-
 from recordings import Keystroke, is_held_out, load_keyrecs
 
-from humankeys.keyboard import base_key, needs_shift, relation
+from humankeys.keyboard import needs_shift, relation
+from humankeys.library import SLIP_KINDS, effect_index
 
-OUTPUT = ROOT / "src/humankeys/data/typing.bin"
+OUTPUT = Path(__file__).parents[1] / "src/humankeys/data/typing.bin"
 KEYS = (
     "abcdefghijklmnopqrstuvwxyz .,'-?0"  # Zero stands for all digits, ? for the rest.
 )
 LONGEST = 4.0  # Seconds. Longer gaps are breaks, not typing.
 EFFECT_SCALE = 100
-SLIP_CODES = {"wrong": "w", "skipped": "s", "swapped": "x", "added": "a"}
+SLIP_LETTERS = {kind: letter for letter, kind in SLIP_KINDS.items()}
 LONGEST_SLIP = 8  # Characters deleted at once.
 MINIMUM = 1000  # Keystrokes per person.
 
 
-def symbol(character: str) -> int:
-    key = base_key(character)
-    if key.isdigit():
-        key = "0"
-    return KEYS.index(key) if key in KEYS else KEYS.index("?")
+class Typed(NamedTuple):
+    character: str
+    hold: float
+    gap: float  # Until the next press, or zero where the flow breaks.
+
+
+class Slip(NamedTuple):
+    """A typo that was corrected right away."""
+
+    kind: str
+    meant: str
+    typed: str
+    waits: list[float]  # Before each Backspace and before typing went on.
+    holds: list[float]  # Of each Backspace.
+
+
+class Typist(NamedTuple):
+    typed: list[Typed]
+    shifts: list[tuple[float, float]]
+    slips: list[Slip]
 
 
 def uncorrected(run: list[Keystroke]) -> list[Keystroke | None]:
@@ -71,7 +85,9 @@ def pairs(run: list[Keystroke | None]):
         if stroke is None:
             continue
         gap = following.down - stroke.down if following else 0.0
-        yield stroke.key, stroke.up - stroke.down, gap if 0 < gap < LONGEST else 0.0
+        yield Typed(
+            stroke.key, stroke.up - stroke.down, gap if 0 < gap < LONGEST else 0.0
+        )
 
 
 def shift_chords(run: list[Keystroke]):
@@ -84,44 +100,58 @@ def shift_chords(run: list[Keystroke]):
             for other in run[index + 1 : index + 4]
             if other.down < stroke.up and other.key != "Shift"
         ]
-        if len(inside) == 1 and needs_shift(inside[0].key):
+        # Capitals such as "É" need Shift on the keyboards of some participants.
+        if len(inside) == 1 and (
+            needs_shift(inside[0].key)
+            or len(inside[0].key) == 1
+            and inside[0].key.isupper()
+        ):
             yield inside[0].down - stroke.down, stroke.up - inside[0].down
 
 
 def slips(run: list[Keystroke]):
-    """Yield every typo that was corrected right away.
-
-    A slip has its kind, the character meant, the one typed instead, and the time until
-    each Backspace, how long each was held, and the time until typing went on.
-    """
+    """Yield every typo that was corrected right away."""
     strokes = [stroke for stroke in run if stroke.key not in ("Shift", "CapsLock")]
     typed: list[Keystroke] = []
     index = 0
     while index < len(strokes):
-        stroke = strokes[index]
-        if stroke.key != "Backspace":
-            typed = [*typed, stroke] if len(stroke.key) == 1 else []
+        if strokes[index].key != "Backspace":
+            typed = [*typed, strokes[index]] if len(strokes[index].key) == 1 else []
             index += 1
             continue
         end = index
         while end < len(strokes) and strokes[end].key == "Backspace":
             end += 1
         count = end - index
-        deleted = "".join(other.key for other in typed[-count:])
-        retyped = strokes[end : end + count + 1]
-        meant = "".join(other.key for other in retyped)
-        whole = len(deleted) == count and len(meant) == len(retyped) == count + 1
-        kind = (
-            classify_slip(deleted, meant) if whole and count <= LONGEST_SLIP else None
+        slip = read_slip(
+            typed[-count:], strokes[index:end], strokes[end : end + count + 1]
         )
-        if kind and (deleted[0] + meant[0]).isascii():
-            around = [typed[-1], *strokes[index : end + 1]]
-            waits = [b.down - a.down for a, b in itertools.pairwise(around)]
-            if 0 < min(waits) and max(waits) < LONGEST:
-                holds = [other.up - other.down for other in strokes[index:end]]
-                yield kind, meant[0], deleted[0], waits, holds
+        if slip:
+            yield slip
         typed = typed[:-count]
         index = end
+
+
+def read_slip(
+    wrong: list[Keystroke], backspaces: list[Keystroke], retyped: list[Keystroke]
+) -> Slip | None:
+    """Describe a correction, or return None if it is not a simple one."""
+    count = len(backspaces)
+    if count > LONGEST_SLIP or len(wrong) != count or len(retyped) != count + 1:
+        return None
+    deleted = "".join(stroke.key for stroke in wrong)
+    meant = "".join(stroke.key for stroke in retyped)
+    if len(meant) != len(retyped):
+        return None  # A named key such as Enter came in between.
+    kind = classify_slip(deleted, meant)
+    if kind is None or not (deleted[0] + meant[0]).isascii():
+        return None
+    presses = [wrong[-1], *backspaces, retyped[0]]
+    waits = [after.down - before.down for before, after in pairwise(presses)]
+    if min(waits) <= 0 or max(waits) >= LONGEST:
+        return None
+    holds = [stroke.up - stroke.down for stroke in backspaces]
+    return Slip(kind, meant[0], deleted[0], waits, holds)
 
 
 def classify_slip(deleted: str, meant: str) -> str | None:
@@ -136,7 +166,7 @@ def classify_slip(deleted: str, meant: str) -> str | None:
     return "wrong"
 
 
-def pair_effects(people: dict[int, list], value: int) -> np.ndarray:
+def pair_effects(typists: list[Typist], measure: str) -> np.ndarray:
     """Average log time per pair of keys, relative to each person's own average.
 
     Pairs that are rare in the data fall back on a regression over their keys and on how
@@ -152,11 +182,15 @@ def pair_effects(people: dict[int, list], value: int) -> np.ndarray:
         return row
 
     first, second, logs = [], [], []
-    for rows in people.values():
+    for typist in typists:
         used = [
-            (symbol(row[0]), symbol(after[0]), np.log(row[value]))
-            for row, after in itertools.pairwise(rows)
-            if row[2] > 0 and not needs_shift(after[0])
+            (
+                effect_index(KEYS, row.character),
+                effect_index(KEYS, after.character),
+                np.log(getattr(row, measure)),
+            )
+            for row, after in pairwise(typist.typed)
+            if row.gap > 0 and not needs_shift(after.character)
         ]
         a, b, log = map(np.array, zip(*used, strict=True))
         first.append(a)
@@ -183,53 +217,51 @@ def pair_effects(people: dict[int, list], value: int) -> np.ndarray:
 
 def build(recordings: dict[int, list[list[Keystroke]]]) -> bytes:
     """Make a library from the runs of keystrokes of every person."""
-    people: dict[int, list] = {}
-    chords: dict[int, list] = {}
-    mistakes: dict[int, list] = {}
-    for user, runs in recordings.items():
-        rows = [row for run in runs for row in pairs(uncorrected(run))]
-        if len(rows) > MINIMUM:
-            people[user] = rows
-            chords[user] = [chord for run in runs for chord in shift_chords(run)]
-            mistakes[user] = [slip for run in runs for slip in slips(run)]
+    typists = []
+    for runs in recordings.values():
+        typed = [row for run in runs for row in pairs(uncorrected(run))]
+        if len(typed) > MINIMUM:
+            shifts = [chord for run in runs for chord in shift_chords(run)]
+            typists.append(
+                Typist(typed, shifts, [s for run in runs for s in slips(run)])
+            )
+    return encode(typists)
 
-    holds = pair_effects(people, 1)
-    gaps = pair_effects(people, 2)
-    rows = [row for user in people for row in people[user]]
-    shifts = [chord for user in people for chord in chords[user]]
-    errors = [slip for user in people for slip in mistakes[user]]
+
+def encode(typists: list[Typist]) -> bytes:
+    """Write what ``humankeys.library.read_library`` reads."""
 
     def milliseconds(values) -> bytes:
-        return (
-            np.clip(np.round(np.array(values) * 1000), 0, 65535).astype("<u2").tobytes()
-        )
+        rounded = np.round(np.array(values) * 1000)
+        return np.clip(rounded, 0, 65535).astype("<u2").tobytes()
 
-    payload = b"".join(
-        [
-            "".join(row[0] for row in rows).encode("ascii"),
-            milliseconds([row[1] for row in rows]),
-            milliseconds([row[2] for row in rows]),
-            milliseconds([lead for lead, _ in shifts]),
-            milliseconds([rest for _, rest in shifts]),
-            "".join(
-                SLIP_CODES[kind] + meant + typed for kind, meant, typed, *_ in errors
-            ).encode(),
-            bytes(len(holds) for *_, holds in errors),
-            milliseconds([wait for *_, waits, _ in errors for wait in waits]),
-            milliseconds([hold for *_, holds in errors for hold in holds]),
-            np.round(holds * EFFECT_SCALE).astype("i1").tobytes(),
-            np.round(gaps * EFFECT_SCALE).astype("i1").tobytes(),
-        ]
-    )
+    typed = [row for typist in typists for row in typist.typed]
+    shifts = [chord for typist in typists for chord in typist.shifts]
+    slips = [slip for typist in typists for slip in typist.slips]
+    labels = [SLIP_LETTERS[slip.kind] + slip.meant + slip.typed for slip in slips]
+    effects = [pair_effects(typists, measure) for measure in ("hold", "gap")]
+    payload = [
+        "".join(row.character for row in typed).encode("ascii"),
+        milliseconds([row.hold for row in typed]),
+        milliseconds([row.gap for row in typed]),
+        milliseconds([lead for lead, _ in shifts]),
+        milliseconds([rest for _, rest in shifts]),
+        "".join(labels).encode("ascii"),
+        bytes(len(slip.holds) for slip in slips),
+        milliseconds([wait for slip in slips for wait in slip.waits]),
+        milliseconds([hold for slip in slips for hold in slip.holds]),
+        *(np.round(table * EFFECT_SCALE).astype("i1").tobytes() for table in effects),
+    ]
     header = {
-        "keystrokes": [len(people[user]) for user in people],
-        "shifts": [len(chords[user]) for user in people],
-        "slips": [len(mistakes[user]) for user in people],
+        "keystrokes": [len(typist.typed) for typist in typists],
+        "shifts": [len(typist.shifts) for typist in typists],
+        "slips": [len(typist.slips) for typist in typists],
         "keys": KEYS,
         "effect_scale": EFFECT_SCALE,
         "source": "https://zenodo.org/records/7886743 (CC BY 4.0), modified",
     }
-    return json.dumps(header).encode() + b"\n" + zlib.compress(payload, 9)
+    body = zlib.compress(b"".join(payload), 9)
+    return json.dumps(header).encode() + b"\n" + body
 
 
 def main() -> None:

@@ -3,12 +3,13 @@
 from __future__ import annotations
 
 import json
+import random
 import sys
 import zlib
 from array import array
 from collections.abc import Sequence
 from functools import cache, cached_property
-from math import log
+from math import exp, log
 from pathlib import Path
 from statistics import median
 from typing import NamedTuple
@@ -18,6 +19,10 @@ from .keyboard import base_key, needs_shift, relation
 _PATH = Path(__file__).with_name("data") / "typing.bin"
 _NEARBY = 3  # Keystrokes on either side that make up the local tempo and touch.
 _STRETCH = 50  # Keystrokes over which speed is measured.
+_SPEED_MATCH = 0.12  # How close somebody's speed has to be, in log units.
+
+# Kinds of typos and their letters in the library file.
+SLIP_KINDS = {"w": "wrong", "s": "skipped", "x": "swapped", "a": "added"}
 
 Pair = tuple[str, bool, str]  # First key, whether the second needs Shift, second key.
 
@@ -25,6 +30,16 @@ Pair = tuple[str, bool, str]  # First key, whether the second needs Shift, secon
 def pair_of(characters: str) -> Pair:
     first, second = characters
     return base_key(first), needs_shift(second), base_key(second)
+
+
+def effect_index(keys: str, character: str) -> int:
+    """Position of a character's key among ``keys``.
+
+    There, "0" stands for every digit and "?" for every key that is not listed.
+    """
+    key = base_key(character)
+    index = keys.find("0" if key.isdigit() else key)
+    return index if index >= 0 else keys.index("?")
 
 
 class Effects(NamedTuple):
@@ -35,18 +50,14 @@ class Effects(NamedTuple):
 
     def of(self, characters: str) -> float:
         first, second = characters
-        return self.values[self._index(first) * len(self.keys) + self._index(second)]
-
-    def _index(self, character: str) -> int:
-        key = base_key(character)
-        index = self.keys.find("0" if key.isdigit() else key)
-        return index if index >= 0 else self.keys.index("?")
+        row, column = effect_index(self.keys, first), effect_index(self.keys, second)
+        return self.values[row * len(self.keys) + column]
 
 
 class Slip(NamedTuple):
     """A typo and how it was corrected. Times are in seconds."""
 
-    kind: str  # "w"rong, "s"kipped, "x" for swapped, or "a"dded character.
+    kind: str  # One of ``SLIP_KINDS``.
     meant: str
     typed: str
     waits: list[float]  # Before each Backspace and before typing went on.
@@ -88,6 +99,13 @@ class Person:
             12.0 * _STRETCH / sum(typed[start : start + _STRETCH])
             for start in range(0, len(typed) - _STRETCH + 1, _STRETCH)
         )
+
+    def timing(self, source: int, characters: str) -> tuple[float, float]:
+        """Hold and gap of keystroke ``source`` if it had been in a pair of characters."""
+        recorded = self.text[source : source + 2]
+        hold = self.hold_effects.of(characters) - self.hold_effects.of(recorded)
+        gap = self.gap_effects.of(characters) - self.gap_effects.of(recorded)
+        return self.holds[source] * exp(hold), self.gaps[source] * exp(gap)
 
     @cached_property
     def slip_rate(self) -> float:
@@ -183,7 +201,13 @@ def _split(values: Sequence, counts: list[int]) -> list:
 
 @cache
 def load_library() -> list[Person]:
-    header_line, _, body = _PATH.read_bytes().partition(b"\n")
+    """Everybody in the library that comes with the package."""
+    return read_library(_PATH.read_bytes())
+
+
+def read_library(content: bytes) -> list[Person]:
+    """Decode a library written by ``benchmark/build_library.py``."""
+    header_line, _, body = content.partition(b"\n")
     header = json.loads(header_line)
     reader = _Reader(zlib.decompress(body))
 
@@ -200,8 +224,10 @@ def load_library() -> list[Person]:
     waits = _split(reader.seconds(sum(lengths) + count), [n + 1 for n in lengths])
     presses = _split(reader.seconds(sum(lengths)), lengths)
     slips = [
-        Slip(*labels[3 * index : 3 * index + 3], waits[index], presses[index])
-        for index in range(count)
+        Slip(SLIP_KINDS[kind], meant, typed, *times)
+        for kind, meant, typed, *times in zip(
+            labels[::3], labels[1::3], labels[2::3], waits, presses
+        )
     ]
 
     keys, scale = header["keys"], header["effect_scale"]
@@ -220,3 +246,13 @@ def load_library() -> list[Person]:
             _split(slips, header["slips"]),
         )
     ]
+
+
+def pick(people: list[Person], wpm: float | None, rng: random.Random) -> Person:
+    """Pick anybody, or somebody who types at about a certain speed."""
+    if wpm is None:
+        return rng.choice(people)
+    distances = [abs(log(person.wpm / wpm)) / _SPEED_MATCH for person in people]
+    nearest = min(distances)
+    weights = [exp(-0.5 * (distance - nearest) ** 2) for distance in distances]
+    return rng.choices(people, weights)[0]

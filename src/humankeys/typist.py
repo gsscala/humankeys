@@ -3,15 +3,14 @@
 from __future__ import annotations
 
 import random
-from collections.abc import Iterator
-from math import exp, log
-from typing import Literal, NamedTuple
+from math import exp
 
 from .keyboard import SPACE, base_key, needs_shift
-from .library import Person, Slip, load_library
+from .keystrokes import Keystroke, Typing
+from .library import Person, Slip, load_library, pick
+from .slips import with_slips
 from .stitching import stitch
 
-_SPEED_MATCH = 0.12  # How close somebody's speed has to be, in log units.
 _HOLD_SHARE = 0.35  # How much holds follow a change of speed, on a log scale.
 
 # Log standard deviations of the variation added to the recordings.
@@ -26,51 +25,13 @@ _NAMES = {"\n": "Enter", "\t": "Tab"}
 _shared_rng = random.Random()
 
 
-class Keystroke(NamedTuple):
-    """One press of a key. Times are in seconds from the first press.
-
-    ``key`` is the character produced, or "Shift", "Backspace", "Enter", or "Tab".
-    """
-
-    key: str
-    down: float
-    up: float
-
-
-class Event(NamedTuple):
-    time: float
-    action: Literal["down", "up"]
-    key: str
-
-
-class Typing(list[Keystroke]):
-    """Keystrokes in the order they are pressed."""
-
-    @property
-    def duration(self) -> float:
-        """Time until the last key is released."""
-        return max((stroke.up for stroke in self), default=0.0)
-
-    def events(self) -> list[Event]:
-        """Every press and release in order."""
-        events = [Event(stroke.down, "down", stroke.key) for stroke in self]
-        events += [Event(stroke.up, "up", stroke.key) for stroke in self]
-        return sorted(events, key=lambda event: event.time)
-
-
 def choose_person(
     wpm: float | None = None, *, rng: random.Random | None = None
 ) -> Person:
     """Pick one of the people recorded, at random or among those of a certain speed."""
-    rng = rng or _shared_rng
-    people = load_library()
-    if wpm is None:
-        return rng.choice(people)
-    _check_speed(wpm)
-    distances = [abs(log(person.wpm / wpm)) / _SPEED_MATCH for person in people]
-    nearest = min(distances)
-    weights = [exp(-0.5 * (distance - nearest) ** 2) for distance in distances]
-    return rng.choices(people, weights)[0]
+    if wpm is not None:
+        _check_speed(wpm)
+    return pick(load_library(), wpm, rng or _shared_rng)
 
 
 def generate(
@@ -98,13 +59,13 @@ def generate(
     """
     if typos < 0:
         raise ValueError("Typos must not be negative.")
-    rng = rng or _shared_rng
-    person = person or choose_person(wpm, rng=rng)
     if wpm is not None:
         _check_speed(wpm)
+    rng = rng or _shared_rng
+    person = person or pick(load_library(), wpm, rng)
     slowdown = person.wpm / wpm if wpm else 1.0
     hand = _Hand(person, slowdown, variability, rng)
-    for passage, slip in _with_slips(text, person, typos, rng):
+    for passage, slip in with_slips(text, person, typos, rng):
         hand.type(passage)
         if slip:
             hand.correct(slip)
@@ -114,39 +75,6 @@ def generate(
 def _check_speed(wpm: float) -> None:
     if wpm <= 0:
         raise ValueError("Speed must be positive.")
-
-
-def _with_slips(
-    text: str, person: Person, typos: float, rng: random.Random
-) -> Iterator[tuple[str, Slip | None]]:
-    """Split a text where typos are corrected, with the mistakes included."""
-    passage = ""
-    index = 0
-    while index < len(text):
-        slips = person.slips_by_character.get(text[index])
-        if typos and slips and rng.random() < typos * person.slip_rate:
-            slip = rng.choice(slips)
-            mistake = _mistake(slip, text[index:])
-            if mistake:
-                yield passage + mistake, slip
-                passage = ""
-        passage += text[index]
-        index += 1
-    yield passage, None
-
-
-def _mistake(slip: Slip, text: str) -> str | None:
-    """What gets typed instead of the beginning of ``text`` before it is deleted."""
-    variants = {
-        "w": slip.typed + text[1:],
-        "s": text[1:],
-        "x": text[1::-1] + text[2:],
-        "a": slip.typed + text,
-    }
-    count = len(slip.holds)
-    typed = variants[slip.kind][:count]
-    whole = len(typed) == count and typed[0] != text[0]
-    return typed if whole and "\n" not in typed else None
 
 
 class _Hand:
@@ -165,16 +93,11 @@ class _Hand:
     def type(self, passage: str) -> None:
         if not passage:
             return
-        person = self._person
         keys = "".join(SPACE if c.isspace() else c for c in passage)
-        for index, source in enumerate(stitch(person, keys, self._rng)):
-            pair, recorded = keys[index : index + 2], person.text[source : source + 2]
-            effects = person.hold_effects
-            hold = person.holds[source] * exp(effects.of(pair) - effects.of(recorded))
-            effects = person.gap_effects
-            gap = person.gaps[source] * exp(effects.of(pair) - effects.of(recorded))
+        for index, source in enumerate(stitch(self._person, keys, self._rng)):
+            hold, gap = self._person.timing(source, keys[index : index + 2])
             self._press(passage[index], hold, gap)
-        self._press(passage[-1], self._rng.choice(person.holds), 0.0)
+        self._press(passage[-1], self._rng.choice(self._person.holds), 0.0)
 
     def correct(self, slip: Slip) -> None:
         first, *rest = slip.waits

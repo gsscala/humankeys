@@ -189,7 +189,6 @@ class _Process:
 
 @generator("humankeys")
 def _humankeys(_dataset):
-    sys.path.insert(0, str(HERE.parent / "src"))
     import humankeys
 
     rng = random.Random(1)

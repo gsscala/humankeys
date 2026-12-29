@@ -2,14 +2,9 @@
 
 from __future__ import annotations
 
-import sys
-from pathlib import Path
+from itertools import pairwise
 
 import numpy as np
-
-sys.path.insert(0, str(Path(__file__).parents[1] / "src"))
-
-import itertools
 
 from humankeys.keyboard import base_key, relation
 
@@ -32,9 +27,7 @@ def features(recording) -> dict[str, float]:
     hold = np.clip(up - down, 0.001, 5)
     gap = np.clip(np.diff(down), 0.001, 10)
     log_hold, log_gap = np.log(hold), np.log(gap)
-    kinds = np.array(
-        [relation(base_key(a), base_key(b)) for a, b in itertools.pairwise(text)]
-    )
+    kinds = np.array([relation(base_key(a), base_key(b)) for a, b in pairwise(text)])
     middle = np.median(log_gap)
 
     def correlation(a, b) -> float:

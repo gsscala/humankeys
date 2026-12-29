@@ -16,6 +16,6 @@ exec bwrap --unshare-all --die-with-parent --new-session --clearenv \
     --ro-bind "$root/src" "$root/src" --ro-bind "$here" "$here" \
     --bind "$here/work" "$here/work" \
     --setenv PATH /usr/bin --setenv HOME /tmp \
-    --setenv PYTHONDONTWRITEBYTECODE 1 \
+    --setenv PYTHONDONTWRITEBYTECODE 1 --setenv PYTHONPATH "$root/src" \
     --setenv OMP_NUM_THREADS "${THREADS:-2}" \
     "$here/work/env/bin/python" "$here/run.py" "$@"
