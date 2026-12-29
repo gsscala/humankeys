@@ -1,5 +1,9 @@
 # Changelog
 
+## 0.1.2
+
+- Updated the README. The code is the same as in 0.1.1.
+
 ## 0.1.1
 
 - Keys are no longer held for seconds at a time. In about one of 400 recorded keystrokes,

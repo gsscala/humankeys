@@ -1,6 +1,6 @@
 [project]
 name = "humankeys"
-version = "0.1.1"
+version = "0.1.2"
 description = "State-of-the-art human-like typing from real recorded keystrokes, in pure Python"
 readme = "README.md"
 license = "MIT AND CC-BY-4.0"

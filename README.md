@@ -15,6 +15,10 @@ key.
 [humanhands](https://humanhands.gsscala.com), an MCP server and Python library that moves,
 clicks, scrolls, and types with humankeys and [humanpath](https://humanpath.gsscala.com).
 
+**It gets through reCAPTCHA.** AI agents have used humanhands, which types with
+humankeys, to fill in and send forms on three live sites protected by Google's reCAPTCHA. All
+three were accepted, and none showed a challenge.
+
 [Website and live demo](https://humankeys.gsscala.com) |
 [Benchmark](https://github.com/gsscala/humankeys/tree/main/benchmark) |
 [Changelog](https://github.com/gsscala/humankeys/blob/main/CHANGELOG.md)
