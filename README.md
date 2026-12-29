@@ -36,8 +36,9 @@ for time, action, key in typing.events():
     ...  # 0.0 "down" "Shift", then "H", and so on
 ```
 
-humankeys only computes the timing. To press real keys, pass the events to any automation
-library.
+humankeys only computes the timing. To press real keys, use
+[humanhands](https://github.com/gsscala/humanhands), which is built on it, or pass the
+events to any automation library.
 
 ## Comparison with other generators
 
@@ -177,7 +178,8 @@ the times are scaled to the speed you asked for and varied slightly.
 
 ## Related
 
-[humanpath](https://github.com/gsscala/humanpath) does the same for mouse movements.
+[humanpath](https://github.com/gsscala/humanpath) does the same for mouse movements and
+scrolling.
 
 ## Contributing
 
