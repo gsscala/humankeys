@@ -347,9 +347,6 @@ thead .mark { margin-right: 0.5rem; vertical-align: -0.05em; }
 .ours .chart .mark.aalto { background: var(--pink); }
 .note { max-width: 56rem; margin-top: 1.25rem; font-size: 0.9375rem; color: var(--soft); }
 .comparison h3 { margin-top: 3.5rem; }
-.caveats { columns: 2; column-gap: 5rem; margin-top: 1rem; padding-left: 1.1em; }
-.caveats li { break-inside: avoid; margin-bottom: 0.75rem; }
-.caveats li::marker { color: var(--pink); }
 .after { max-width: 44rem; margin-top: 1rem; }
 
 .row { display: grid; grid-template-columns: minmax(0, 5fr) minmax(0, 6fr); gap: 1.25rem 5rem; align-items: start; margin-top: 3.5rem; }
@@ -399,7 +396,6 @@ footer p:last-child { display: flex; gap: 1.5rem; }
   .track { --second: 320px; --start: 4.5rem; }
   .lanes { position: absolute; }
   .lead, .ending { grid-template-columns: minmax(0, 1fr); }
-  .caveats { columns: 1; }
   /* The chart gets its own line under the name and the scores. */
   table, thead, tbody { display: block; }
   tr { display: grid; grid-template-columns: minmax(0, 1fr) 4.5rem 4.5rem; align-items: end; }

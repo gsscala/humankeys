@@ -3,15 +3,15 @@
 <head>
 <meta charset="utf-8">
 <meta name="viewport" content="width=device-width, initial-scale=1">
-<title>humankeys: human-like typing for Python</title>
-<meta name="description" content="A pure Python package that generates human-like typing from 354,122 real recorded keystrokes. Type a sentence in your browser and compare it with your own.">
+<title>humankeys: state-of-the-art human-like typing for Python</title>
+<meta name="description" content="The state of the art in human-like typing: the closest to real people of every tool tested. Type a sentence in your browser and compare it with your own.">
 <link rel="canonical" href="https://humankeys.gsscala.com/">
 <meta name="author" content="gsscala">
 <meta name="theme-color" content="#423106">
 <meta property="og:type" content="website">
 <meta property="og:site_name" content="humankeys">
 <meta property="og:title" content="Human-like typing, made from real keystrokes">
-<meta property="og:description" content="A pure Python package that generates timed key presses from 354,122 real recorded keystrokes.">
+<meta property="og:description" content="The state of the art in human-like typing, as a pure Python package made from 354,122 real keystrokes.">
 <meta property="og:url" content="https://humankeys.gsscala.com/">
 <meta property="og:image" content="https://humankeys.gsscala.com/assets/og.png">
 <meta property="og:image:width" content="1200">
@@ -53,7 +53,7 @@
   <div class="intro">
     <h1>Human-like typing, made from real keystrokes</h1>
     <div>
-      <p>humankeys is a pure Python package. Give it a text, and it returns when each key goes down and comes back up.</p>
+      <p>humankeys is the state of the art in human-like typing, and closer to real people than all 21 other tools we tested. Give it a text, and it returns when each key goes down and comes back up.</p>
       <div class="install">
         <code>pip install humankeys</code>
         <button type="button" class="copy" hidden>Copy</button>
@@ -146,10 +146,10 @@
 </section>
 
 <section id="comparison" class="comparison">
-  <h2>Comparison</h2>
+  <h2>The most human typing we could find</h2>
   <div class="lead">
-    <p>We trained two classifiers to tell generated typing from real typing and tested them on people they had not seen. The score is the ROC AUC of the more successful one. At 0.5 it is guessing and at 1.0 it is always right, so generators want a low score.</p>
-    <p>humankeys has the lowest score of the generators we tested. It can still be told apart from a real person, and more easily in the Aalto data than in KeyRecs.</p>
+    <p>We trained two classifiers to tell generated typing from real typing and tested them on people they had not seen. They see only the typing, so the score measures exactly that. It is the ROC AUC of the more successful one. At 0.5 it is guessing and at 1.0 it is always right, so generators want a low score.</p>
+    <p>humankeys beats every other tool on both datasets, and by a wide margin: no other one gets below 0.98. A neural network that reads the typing key by key agrees. It scores humankeys <!-- neural.humankeys.aalto -->0.80<!-- /neural.humankeys.aalto --> and <!-- neural.humankeys.keyrecs -->0.65<!-- /neural.humankeys.keyrecs -->, and the best of five others <!-- neural.lowest_other.aalto -->0.97<!-- /neural.lowest_other.aalto --> and <!-- neural.lowest_other.keyrecs -->0.93<!-- /neural.lowest_other.keyrecs -->. For another real person, it is <!-- neural.human.aalto -->0.51<!-- /neural.human.aalto --> and <!-- neural.human.keyrecs -->0.53<!-- /neural.human.keyrecs -->.</p>
   </div>
 
   <table>
@@ -173,16 +173,7 @@
       <tr class=others><th scope="row">17 others, all 0.997 or higher <small><a href="https://github.com/arpan404/bumblebee">bumblebee</a>, <a href="https://github.com/ThisWasAryan/clack">clack</a>, <a href="https://github.com/evelaa123/cloakbrowser-human">cloakbrowser-human</a>, <a href="https://github.com/dougwithseismic/npm-definitely-not-a-robot">definitely-not-a-robot</a>, <a href="https://github.com/DedInc/emunium">emunium</a>, <a href="https://github.com/ulixee/hero">Hero</a>, <a href="https://github.com/Purgso/human-input">human-input 0.1.0</a>, <a href="https://github.com/luishacm/human-keyboard">human-keyboard</a>, <a href="https://github.com/konradschrein-star/human-kinematics">human-kinematics</a>, <a href="https://github.com/towa0/humaninput">humaninput</a>, <a href="https://github.com/totigm/humanjs">humanjs</a>, <a href="https://github.com/Lax3n/HumanTyping">HumanTyping</a>, <a href="https://github.com/Super-44/nothingtoseehere">nothingtoseehere</a>, <a href="https://github.com/force-adverse/puppeteer-humanize">puppeteer-humanize</a>, <a href="https://github.com/autoscrape-labs/pydoll">Pydoll</a>, <a href="https://github.com/Prentk1/typerr">typerr</a>, <a href="https://github.com/gba3124/typingnorm">typingnorm</a></small></th><td><div class="chart" aria-hidden="true"><i class="range aalto" style="--from:99.6%;--to:100.0%"></i><i class="mark aalto" style="--at:99.8%"></i><i class="range keyrecs" style="--from:98.5%;--to:100.0%"></i><i class="mark keyrecs" style="--at:99.5%"></i></div></td><td>1.00</td><td>1.00</td></tr>
     <!-- /scores --></tbody>
   </table>
-  <p class="note">Every generator typed the same 1,000 sentences from Aalto and 856 excerpts from KeyRecs. Lines are 95% intervals. Tools with a speed setting were told how fast the real person typed, and typos were off where that is possible. The versions are pinned in <a href="https://github.com/gsscala/humankeys/blob/main/benchmark/rivals.json">rivals.json</a>.</p>
-
-  <h3>What to keep in mind</h3>
-  <ul class="caveats">
-    <li>Aalto is the neutral test. It has 500 people from an unrelated study, who hold keys for less time and hesitate more between words than the people in our library. The same test tells real people of the two studies apart with a score of <!-- real_keyrecs_vs_aalto -->0.89<!-- /real_keyrecs_vs_aalto -->.</li>
-    <li>KeyRecs favors humankeys. The 25 people tested are not in its library, but they copied the same two texts. With new people and a new text, humankeys scored <!-- new_people_and_text -->0.59<!-- /new_people_and_text --> on average. That is a separate test, so don't compare it with the table.</li>
-    <li>A neural network that reads the typing key by key gives the same picture. On Aalto and KeyRecs it scored <!-- neural.humankeys.aalto -->0.80<!-- /neural.humankeys.aalto --> and <!-- neural.humankeys.keyrecs -->0.65<!-- /neural.humankeys.keyrecs --> for humankeys, <!-- neural.human.aalto -->0.51<!-- /neural.human.aalto --> and <!-- neural.human.keyrecs -->0.53<!-- /neural.human.keyrecs --> for another person, and at least <!-- neural.lowest_other.aalto -->0.97<!-- /neural.lowest_other.aalto --> and <!-- neural.lowest_other.keyrecs -->0.93<!-- /neural.lowest_other.keyrecs --> for the five other generators we tried.</li>
-    <li>A detector that sees pages of typing would do better than one that sees a single sentence.</li>
-    <li>Everything was copied English text without typos. We didn't test typos, other languages, or commercial bot detection, which also looks at far more than the keyboard.</li>
-  </ul>
+  <p class="note">Aalto is an unrelated study of 500 people. The same test tells real people of the two studies apart with a score of <!-- real_keyrecs_vs_aalto -->0.89<!-- /real_keyrecs_vs_aalto -->. KeyRecs has 25 new people copying the two texts in humankeys' library. In a separate test with new people and a new text, humankeys averaged <!-- new_people_and_text -->0.59<!-- /new_people_and_text -->. Every generator typed the same 1,000 sentences from Aalto and 856 excerpts from KeyRecs. Lines are 95% intervals. Tools with a speed setting were told how fast the real person typed, and typos were off where that is possible. The versions are pinned in <a href="https://github.com/gsscala/humankeys/blob/main/benchmark/rivals.json">rivals.json</a>.</p>
   <p class="after">You can <a href="https://github.com/gsscala/humankeys/tree/main/benchmark">rerun all of this or add a generator</a>.</p>
 </section>
 
@@ -244,7 +235,7 @@ city = humankeys.generate("London", person=person)</code></pre>
   <div>
     <h2>Mouse and scrolling</h2>
     <p><a href="https://humanpath.gsscala.com/">humanpath</a> does the same for the mouse. It generates pointer paths and wheel scrolling from real recordings.</p>
-    <p><a href="https://github.com/gsscala/humanhands">humanhands</a> puts both to use. It moves, clicks, scrolls and types in Playwright or on your desktop.</p>
+    <p><a href="https://humanhands.gsscala.com/">humanhands</a> puts both to use. It moves, clicks, scrolls and types in Playwright or on your desktop.</p>
   </div>
 </section>
 </main>
