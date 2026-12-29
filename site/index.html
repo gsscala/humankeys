@@ -1,0 +1,254 @@
+<!doctype html>
+<html lang="en">
+<head>
+<meta charset="utf-8">
+<meta name="viewport" content="width=device-width, initial-scale=1">
+<title>humankeys: human-like typing for Python</title>
+<meta name="description" content="A pure Python package that generates human-like typing from 354,122 real recorded keystrokes. Type a sentence in your browser and compare it with your own.">
+<link rel="canonical" href="https://humankeys.gsscala.com/">
+<meta name="author" content="gsscala">
+<meta name="theme-color" content="#f7d154">
+<meta property="og:type" content="website">
+<meta property="og:site_name" content="humankeys">
+<meta property="og:title" content="Human-like typing, made from real keystrokes">
+<meta property="og:description" content="A pure Python package that generates timed key presses from 354,122 real recorded keystrokes.">
+<meta property="og:url" content="https://humankeys.gsscala.com/">
+<meta property="og:image" content="https://humankeys.gsscala.com/assets/og.png">
+<meta property="og:image:width" content="1200">
+<meta property="og:image:height" content="630">
+<meta property="og:image:alt" content="The headline &quot;Human-like typing, made from real keystrokes&quot; above a roll of pink bars, one for each key and as long as it was held.">
+<meta name="twitter:card" content="summary_large_image">
+<link rel="icon" href="assets/favicon.svg" type="image/svg+xml">
+<link rel="icon" href="assets/favicon.png" sizes="48x48" type="image/png">
+<link rel="apple-touch-icon" href="assets/apple-touch-icon.png">
+<link rel="preload" href="assets/fonts/recursive-casual.woff2" as="font" type="font/woff2" crossorigin>
+<link rel="preload" href="assets/fonts/recursive-sans.woff2" as="font" type="font/woff2" crossorigin>
+<link rel="preload" href="assets/fonts/recursive-mono.woff2" as="font" type="font/woff2" crossorigin>
+<link rel="stylesheet" href="style.css">
+<script type="module" src="page.js"></script>
+</head>
+<body>
+<a class="skip" href="#method">Skip the demo</a>
+
+<svg width="0" height="0" class="icons" aria-hidden="true">
+  <symbol id="shift" viewBox="0 0 16 16"><path d="M8 2 2.5 8.200H5.500V13.500H10.500V8.200H13.500Z"/></symbol>
+  <symbol id="backspace" viewBox="0 0 16 16"><path d="M14 8H3M7 3.500 2.500 8 7 12.500"/></symbol>
+  <symbol id="enter" viewBox="0 0 16 16"><path d="M13.500 3V9H3M6.500 5.500 3 9 6.500 12.500"/></symbol>
+  <symbol id="tab" viewBox="0 0 16 16"><path d="M2 8H11.500M8 4.500 11.500 8 8 11.500M14 4V12"/></symbol>
+</svg>
+
+<div class="hero">
+  <header class="top">
+    <a class="name" href="./">humankeys</a>
+    <nav aria-label="Main">
+      <a href="#method">How it works</a>
+      <a href="#comparison">Comparison</a>
+      <a href="#usage">Usage</a>
+      <a href="https://github.com/gsscala/humankeys">GitHub</a>
+    </nav>
+  </header>
+
+  <div class="intro">
+    <h1>Human-like typing, made from real keystrokes</h1>
+    <div>
+      <p>humankeys is a pure Python package. Give it a text, and it returns when each key goes down and comes back up.</p>
+      <div class="install">
+        <code>pip install humankeys</code>
+        <button type="button" class="copy" hidden>Copy</button>
+      </div>
+    </div>
+  </div>
+
+  <div class="demo" role="group" aria-label="Demo">
+    <div class="sheet">
+      <label for="text">Text to type.</label>
+      <div class="page">
+        <div class="ghost" aria-hidden="true"></div>
+        <textarea id="text" maxlength="280" rows="1" spellcheck="false" autocomplete="off" autocapitalize="off">Sounds good. See you at the station around seven?</textarea>
+      </div>
+      <div class="controls" hidden>
+        <button type="button" class="button play" disabled>Type it</button>
+        <label class="speed"><span>Speed</span> <input type="range" min="25" max="120" step="5" value="80"> <output>80 wpm</output></label>
+        <fieldset>
+          <legend>Typos</legend>
+          <label><input type="radio" name="typos" value="0" checked><span>None</span></label>
+          <label><input type="radio" name="typos" value="1"><span>As usual</span></label>
+          <label><input type="radio" name="typos" value="4"><span>Many</span></label>
+        </fieldset>
+        <label class="samples"><span>Example</span>
+          <select>
+            <option value="Sounds good. See you at the station around seven?">A reply</option>
+            <option value="The quick brown fox jumps over the lazy dog, but nobody has ever asked it why.">A long sentence</option>
+            <option value="Dear Ms. Okafor,&#10;Thank you for the photos of the Kiel Canal.">A letter</option>
+            <option value="how long do you boil an egg">A search</option>
+            <option value="" hidden>Your own</option>
+          </select>
+        </label>
+      </div>
+    </div>
+
+    <div class="player">
+      <div class="strip-info ours">
+        <h2>humankeys</h2>
+        <ul class="facts"><!-- facts --><li>78 words per minute</li><li>Keys held 56 to 119 ms</li><li>11 overlaps</li><!-- /facts --></ul>
+      </div>
+      <div class="scroller" tabindex="0" role="region" aria-label="Every key press over time, humankeys above and the comparison below. Scrolls sideways.">
+        <div class="track" style="--seconds:8.82">
+          <div class="strip main">
+            <div class="lanes" aria-hidden="true"><span>Shift</span><span>Left hand</span><span>Thumbs</span><span>Right hand</span></div>
+            <div class="roll" aria-hidden="true"><!-- roll --><i class="band" style="--down:1.1864;--hold:0.0331"></i><i class="band" style="--down:1.8500;--hold:0.0224"></i><i class="band" style="--down:2.0406;--hold:0.0396"></i><i class="band" style="--down:2.2600;--hold:0.0018"></i><i class="band" style="--down:2.8914;--hold:0.0006"></i><i class="band" style="--down:3.1567;--hold:0.0297"></i><i class="band" style="--down:3.4028;--hold:0.0083"></i><i class="band" style="--down:4.0495;--hold:0.0381"></i><i class="band" style="--down:5.1319;--hold:0.0556"></i><i class="band" style="--down:5.4241;--hold:0.0507"></i><i class="band" style="--down:6.3031;--hold:0.0399"></i><i class="key" style="--lane:0;--down:0.0000;--hold:0.3898"><b><svg aria-hidden="true"><use href="#shift"/></svg></b></i><i class="key" style="--lane:2;--down:0.2904;--hold:0.0804"><b>S</b></i><i class="key" style="--lane:8;--down:0.8081;--hold:0.0973"><b>o</b></i><i class="key" style="--lane:6;--down:0.9844;--hold:0.0742"><b>u</b></i><i class="key" style="--lane:6;--down:1.1158;--hold:0.1037"><b>n</b></i><i class="key" style="--lane:3;--down:1.1864;--hold:0.0858"><b>d</b></i><i class="key" style="--lane:2;--down:1.5425;--hold:0.0740"><b>s</b></i><i class="key" style="--lane:5;--down:1.6261;--hold:0.0785"><b> </b></i><i class="key" style="--lane:4;--down:1.7812;--hold:0.0912"><b>g</b></i><i class="key" style="--lane:8;--down:1.8500;--hold:0.0808"><b>o</b></i><i class="key" style="--lane:8;--down:1.9750;--hold:0.1052"><b>o</b></i><i class="key" style="--lane:3;--down:2.0406;--hold:0.1011"><b>d</b></i><i class="key" style="--lane:8;--down:2.1951;--hold:0.0667"><b>.</b></i><i class="key" style="--lane:5;--down:2.2600;--hold:0.0754"><b> </b></i><i class="key" style="--lane:0;--down:2.3983;--hold:0.1512"><b><svg aria-hidden="true"><use href="#shift"/></svg></b></i><i class="key" style="--lane:2;--down:2.4830;--hold:0.0869"><b>S</b></i><i class="key" style="--lane:3;--down:2.6657;--hold:0.0750"><b>e</b></i><i class="key" style="--lane:3;--down:2.7957;--hold:0.0964"><b>e</b></i><i class="key" style="--lane:5;--down:2.8914;--hold:0.0659"><b> </b></i><i class="key" style="--lane:6;--down:3.0898;--hold:0.0965"><b>y</b></i><i class="key" style="--lane:8;--down:3.1567;--hold:0.0860"><b>o</b></i><i class="key" style="--lane:6;--down:3.3215;--hold:0.0897"><b>u</b></i><i class="key" style="--lane:5;--down:3.4028;--hold:0.0791"><b> </b></i><i class="key" style="--lane:1;--down:3.5788;--hold:0.0805"><b>a</b></i><i class="key" style="--lane:4;--down:3.7497;--hold:0.1004"><b>t</b></i><i class="key" style="--lane:5;--down:3.8576;--hold:0.0816"><b> </b></i><i class="key" style="--lane:4;--down:3.9903;--hold:0.0973"><b>t</b></i><i class="key" style="--lane:6;--down:4.0495;--hold:0.1190"><b>h</b></i><i class="key" style="--lane:3;--down:4.1912;--hold:0.0965"><b>e</b></i><i class="key" style="--lane:5;--down:4.3205;--hold:0.0654"><b> </b></i><i class="key" style="--lane:2;--down:4.4423;--hold:0.1038"><b>s</b></i><i class="key" style="--lane:4;--down:4.6432;--hold:0.0753"><b>t</b></i><i class="key" style="--lane:1;--down:4.8588;--hold:0.0952"><b>a</b></i><i class="key" style="--lane:4;--down:5.0848;--hold:0.1027"><b>t</b></i><i class="key" style="--lane:7;--down:5.1319;--hold:0.0892"><b>i</b></i><i class="key" style="--lane:8;--down:5.2865;--hold:0.0956"><b>o</b></i><i class="key" style="--lane:6;--down:5.3833;--hold:0.0915"><b>n</b></i><i class="key" style="--lane:5;--down:5.4241;--hold:0.0821"><b> </b></i><i class="key" style="--lane:1;--down:5.5759;--hold:0.0978"><b>a</b></i><i class="key" style="--lane:4;--down:5.8152;--hold:0.1055"><b>r</b></i><i class="key" style="--lane:8;--down:5.9216;--hold:0.1010"><b>o</b></i><i class="key" style="--lane:6;--down:6.0800;--hold:0.0671"><b>u</b></i><i class="key" style="--lane:6;--down:6.2326;--hold:0.1103"><b>n</b></i><i class="key" style="--lane:3;--down:6.3031;--hold:0.0785"><b>d</b></i><i class="key" style="--lane:5;--down:6.3927;--hold:0.0917"><b> </b></i><i class="key" style="--lane:2;--down:6.5569;--hold:0.1091"><b>s</b></i><i class="key" style="--lane:3;--down:6.7449;--hold:0.0984"><b>e</b></i><i class="key" style="--lane:4;--down:6.9681;--hold:0.0556"><b>v</b></i><i class="key" style="--lane:3;--down:7.2396;--hold:0.1048"><b>e</b></i><i class="key" style="--lane:6;--down:7.4292;--hold:0.0813"><b>n</b></i><i class="key" style="--lane:0;--down:7.4342;--hold:0.3906"><b><svg aria-hidden="true"><use href="#shift"/></svg></b></i><i class="key" style="--lane:9;--down:7.6825;--hold:0.0864"><b>?</b></i><!-- /roll --></div>
+          </div>
+          <div class="strip other" data-mode="fixed">
+            <div class="lanes" aria-hidden="true"><span>Shift</span><span>Left hand</span><span>Thumbs</span><span>Right hand</span></div>
+            <div class="roll" aria-hidden="true"><!-- fixed --><i class="key tapped" style="--lane:2;--down:0.0000;--hold:0.0000"><b>S</b></i><i class="key tapped" style="--lane:8;--down:0.1540;--hold:0.0000"><b>o</b></i><i class="key tapped" style="--lane:6;--down:0.3080;--hold:0.0000"><b>u</b></i><i class="key tapped" style="--lane:6;--down:0.4620;--hold:0.0000"><b>n</b></i><i class="key tapped" style="--lane:3;--down:0.6160;--hold:0.0000"><b>d</b></i><i class="key tapped" style="--lane:2;--down:0.7700;--hold:0.0000"><b>s</b></i><i class="key tapped" style="--lane:5;--down:0.9240;--hold:0.0000"><b> </b></i><i class="key tapped" style="--lane:4;--down:1.0780;--hold:0.0000"><b>g</b></i><i class="key tapped" style="--lane:8;--down:1.2320;--hold:0.0000"><b>o</b></i><i class="key tapped" style="--lane:8;--down:1.3860;--hold:0.0000"><b>o</b></i><i class="key tapped" style="--lane:3;--down:1.5400;--hold:0.0000"><b>d</b></i><i class="key tapped" style="--lane:8;--down:1.6940;--hold:0.0000"><b>.</b></i><i class="key tapped" style="--lane:5;--down:1.8480;--hold:0.0000"><b> </b></i><i class="key tapped" style="--lane:2;--down:2.0020;--hold:0.0000"><b>S</b></i><i class="key tapped" style="--lane:3;--down:2.1560;--hold:0.0000"><b>e</b></i><i class="key tapped" style="--lane:3;--down:2.3100;--hold:0.0000"><b>e</b></i><i class="key tapped" style="--lane:5;--down:2.4640;--hold:0.0000"><b> </b></i><i class="key tapped" style="--lane:6;--down:2.6180;--hold:0.0000"><b>y</b></i><i class="key tapped" style="--lane:8;--down:2.7720;--hold:0.0000"><b>o</b></i><i class="key tapped" style="--lane:6;--down:2.9260;--hold:0.0000"><b>u</b></i><i class="key tapped" style="--lane:5;--down:3.0800;--hold:0.0000"><b> </b></i><i class="key tapped" style="--lane:1;--down:3.2340;--hold:0.0000"><b>a</b></i><i class="key tapped" style="--lane:4;--down:3.3880;--hold:0.0000"><b>t</b></i><i class="key tapped" style="--lane:5;--down:3.5420;--hold:0.0000"><b> </b></i><i class="key tapped" style="--lane:4;--down:3.6960;--hold:0.0000"><b>t</b></i><i class="key tapped" style="--lane:6;--down:3.8500;--hold:0.0000"><b>h</b></i><i class="key tapped" style="--lane:3;--down:4.0040;--hold:0.0000"><b>e</b></i><i class="key tapped" style="--lane:5;--down:4.1580;--hold:0.0000"><b> </b></i><i class="key tapped" style="--lane:2;--down:4.3120;--hold:0.0000"><b>s</b></i><i class="key tapped" style="--lane:4;--down:4.4660;--hold:0.0000"><b>t</b></i><i class="key tapped" style="--lane:1;--down:4.6200;--hold:0.0000"><b>a</b></i><i class="key tapped" style="--lane:4;--down:4.7740;--hold:0.0000"><b>t</b></i><i class="key tapped" style="--lane:7;--down:4.9280;--hold:0.0000"><b>i</b></i><i class="key tapped" style="--lane:8;--down:5.0820;--hold:0.0000"><b>o</b></i><i class="key tapped" style="--lane:6;--down:5.2360;--hold:0.0000"><b>n</b></i><i class="key tapped" style="--lane:5;--down:5.3900;--hold:0.0000"><b> </b></i><i class="key tapped" style="--lane:1;--down:5.5440;--hold:0.0000"><b>a</b></i><i class="key tapped" style="--lane:4;--down:5.6980;--hold:0.0000"><b>r</b></i><i class="key tapped" style="--lane:8;--down:5.8520;--hold:0.0000"><b>o</b></i><i class="key tapped" style="--lane:6;--down:6.0060;--hold:0.0000"><b>u</b></i><i class="key tapped" style="--lane:6;--down:6.1600;--hold:0.0000"><b>n</b></i><i class="key tapped" style="--lane:3;--down:6.3140;--hold:0.0000"><b>d</b></i><i class="key tapped" style="--lane:5;--down:6.4681;--hold:0.0000"><b> </b></i><i class="key tapped" style="--lane:2;--down:6.6221;--hold:0.0000"><b>s</b></i><i class="key tapped" style="--lane:3;--down:6.7761;--hold:0.0000"><b>e</b></i><i class="key tapped" style="--lane:4;--down:6.9301;--hold:0.0000"><b>v</b></i><i class="key tapped" style="--lane:3;--down:7.0841;--hold:0.0000"><b>e</b></i><i class="key tapped" style="--lane:6;--down:7.2381;--hold:0.0000"><b>n</b></i><i class="key tapped" style="--lane:9;--down:7.3921;--hold:0.0000"><b>?</b></i><!-- /fixed --></div>
+          </div>
+          <div class="ruler" aria-hidden="true"><!-- ruler --><span style="--down:0">0 s</span><span style="--down:1">1 s</span><span style="--down:2">2 s</span><span style="--down:3">3 s</span><span style="--down:4">4 s</span><span style="--down:5">5 s</span><span style="--down:6">6 s</span><span style="--down:7">7 s</span><span style="--down:8">8 s</span><!-- /ruler --></div>
+          <div class="playhead" hidden></div>
+        </div>
+      </div>
+      <div class="strip-info compared">
+        <h2 class="plain">Fixed delay</h2>
+        <div class="modes" role="group" aria-label="Compare with" hidden>
+          <button type="button" value="fixed" aria-pressed="true">Fixed delay</button>
+          <button type="button" value="you" aria-pressed="false">You</button>
+        </div>
+        <ul class="facts"><!-- fixed facts --><li>78 words per minute</li><li>Keys released at once</li><li>No overlaps</li><!-- /fixed facts --></ul>
+        <button type="button" class="link match" hidden>Use my speed</button>
+        <p class="hint" hidden>Type in the white box with a physical keyboard, and your keys show up here. They never leave your browser.</p>
+      </div>
+    </div>
+    <div class="legend">
+      <p>A bar is as long as its key was held. A white band means that two keys were down at once.</p>
+      <p class="status" role="status"></p>
+    </div>
+    <noscript><p class="legend">With JavaScript on, you can have any text typed here and compare your own typing.</p></noscript>
+  </div>
+</div>
+
+<main>
+<section id="method" class="method">
+  <h2>How it works</h2>
+  <div class="columns">
+    <p>The package contains 354,122 keystrokes by 74 people who copied two texts. For each text of yours, it picks one person who types at about the speed you ask for and uses only their recordings.</p>
+    <p>For every pair of keys, it looks for a moment when that person typed the same pair, with similar keys around it and in a similar rhythm. When it can, it goes on with what they typed next. Speech synthesizers join pieces of recorded speech in the same way, which is called <a href="https://en.wikipedia.org/wiki/Speech_synthesis#Unit_selection_synthesis">unit selection</a>.</p>
+    <p>Typos are recorded too. There are 12,346 of them, each with the pause before the first Backspace and the correction. With <code>typos=1</code>, people mistype as often as they did when recorded, which is between once every ten characters and once every 270.</p>
+  </div>
+
+  <figure class="splices">
+    <figcaption>
+      <h3>Where the typing above came from</h3>
+      <p><span class="who"><!-- who -->This was person 6 of 74, who usually types 86 words per minute.<!-- /who --></span> Each pink piece is an unbroken stretch of a recording. Below it are the words it was cut from. The letters can differ where the person rarely typed a pair, because another one with the same hand movement may stand in.</p>
+    </figcaption>
+    <ol><!-- splices --><li><span class="piece">S</span><span class="origin">ay, <b>s</b>omet</span></li><li><span class="piece">oun</span><span class="origin">us r<b>oun</b>d it</span></li><li><span class="piece">d</span><span class="origin"> san<b>d</b>stor</span></li><li><span class="piece">s<span class="space"> </span>g</span><span class="origin">t ha<b>s<span class="space"> </span>g</b>one </span></li><li><span class="piece">oo</span><span class="origin">ly g<b>oo</b>d fi</span></li><li><span class="piece">d</span><span class="origin">ctio<b>n</b>, no</span></li><li><span class="piece">.<span class="space"> </span></span><span class="origin"> you<b>.<span class="space"> </span></b>So a</span></li><li><span class="piece">Se</span><span class="origin">hat <b>se</b>emed</span></li><li><span class="piece">e</span><span class="origin"> wer<b>e</b> in </span></li><li><span class="piece"><span class="space"> </span>y</span><span class="origin">make<b><span class="space"> </span>y</b>ou r</span></li><li><span class="piece">ou</span><span class="origin">ow y<b>ou</b> man</span></li><li><span class="piece"><span class="space"> </span></span><span class="origin"> you<b><span class="space"> </span></b>almo</span></li><li><span class="piece">a</span><span class="origin">e th<b>a</b>t Yo</span></li><li><span class="piece">t</span><span class="origin">aigh<b>t</b> to </span></li><li><span class="piece"><span class="space"> </span>th</span><span class="origin">ight<b><span class="space"> </span>th</b>ere </span></li><li><span class="piece">e</span><span class="origin">n th<b>e</b> sec</span></li><li><span class="piece"><span class="space"> </span>st</span><span class="origin"> the<b><span class="space"> </span>st</b>ar</span></li><li><span class="piece">atio</span><span class="origin">isol<b>atio</b>n. I</span></li><li><span class="piece">n</span><span class="origin">ctio<b>n</b> and</span></li><li><span class="piece"><span class="space"> </span></span><span class="origin">s in<b><span class="space"> </span></b>acco</span></li><li><span class="piece">ar</span><span class="origin">ngs <b>ar</b>ound</span></li><li><span class="piece">ound</span><span class="origin">us r<b>ound</b> it,</span></li><li><span class="piece"><span class="space"> </span></span><span class="origin">s no<b><span class="space"> </span></b>sun </span></li><li><span class="piece">s</span><span class="origin"> cha<b>s</b>es y</span></li><li><span class="piece">ev</span><span class="origin">ho n<b>ev</b>er y</span></li><li><span class="piece">e</span><span class="origin">e ev<b>e</b>n yo</span></li><li><span class="piece">n?</span><span class="origin">rabl<b>e:</b> we </span></li><!-- /splices --></ol>
+  </figure>
+</section>
+
+<section id="comparison" class="comparison">
+  <h2>Comparison</h2>
+  <div class="lead">
+    <p>We trained two classifiers to tell generated typing from real typing and tested them on people they had not seen. The score is the ROC AUC of the more successful one. At 0.5 it is guessing and at 1.0 it is always right, so generators want a low score.</p>
+    <p>humankeys has the lowest score of the generators we tested. It can still be told apart from a real person, and more easily in the Aalto data than in KeyRecs.</p>
+  </div>
+
+  <table>
+    <thead>
+      <tr>
+        <th scope="col">Generator</th>
+        <th scope="col" class="axis"><span class="hidden">Chart</span><span class="ends" aria-hidden="true"><span>0.5, guessing</span><span>1.0, always right</span></span></th>
+        <th scope="col"><i class="mark aalto"></i>Aalto</th>
+        <th scope="col"><i class="mark keyrecs"></i>KeyRecs</th>
+      </tr>
+    </thead>
+    <tbody><!-- scores -->
+      <tr class=person><th scope="row">Another real person</th><td><div class="chart" aria-hidden="true"><i class="range aalto" style="--from:3.5%;--to:13.1%"></i><i class="mark aalto" style="--at:8.4%"></i><i class="range keyrecs" style="--from:7.8%;--to:49.6%"></i><i class="mark keyrecs" style="--at:27.5%"></i></div></td><td>0.50</td><td>0.60</td></tr>
+      <tr class=ours><th scope="row">humankeys</th><td><div class="chart" aria-hidden="true"><i class="range aalto" style="--from:66.4%;--to:73.5%"></i><i class="mark aalto" style="--at:70.5%"></i><i class="range keyrecs" style="--from:30.5%;--to:54.2%"></i><i class="mark keyrecs" style="--at:43.8%"></i></div></td><td>0.84</td><td>0.69</td></tr>
+      <tr><th scope="row"><a href="https://github.com/gsscala/human-input">human-input 0.2.0</a></th><td><div class="chart" aria-hidden="true"><i class="range aalto" style="--from:95.8%;--to:97.8%"></i><i class="mark aalto" style="--at:96.9%"></i><i class="range keyrecs" style="--from:95.8%;--to:98.7%"></i><i class="mark keyrecs" style="--at:97.5%"></i></div></td><td>0.98</td><td>0.99</td></tr>
+      <tr><th scope="row"><a href="https://github.com/lsia/ksdsld">ksdsld</a> <small>Per-session offset</small></th><td><div class="chart" aria-hidden="true"><i class="range aalto" style="--from:97.5%;--to:98.5%"></i><i class="mark aalto" style="--at:98.0%"></i><i class="range keyrecs" style="--from:96.0%;--to:98.2%"></i><i class="mark keyrecs" style="--at:97.1%"></i></div></td><td>0.99</td><td>0.98</td></tr>
+      <tr><th scope="row"><a href="https://github.com/namaygupta/humantype">humantype</a></th><td><div class="chart" aria-hidden="true"><i class="range aalto" style="--from:97.3%;--to:98.5%"></i><i class="mark aalto" style="--at:98.0%"></i><i class="range keyrecs" style="--from:97.5%;--to:99.6%"></i><i class="mark keyrecs" style="--at:98.7%"></i></div></td><td>0.99</td><td>0.99</td></tr>
+      <tr><th scope="row"><a href="https://github.com/JWriter20/Myuri">Myuri</a> <small>Used by Camoufox</small></th><td><div class="chart" aria-hidden="true"><i class="range aalto" style="--from:97.5%;--to:98.7%"></i><i class="mark aalto" style="--at:98.2%"></i><i class="range keyrecs" style="--from:97.3%;--to:98.9%"></i><i class="mark keyrecs" style="--at:98.2%"></i></div></td><td>0.99</td><td>0.99</td></tr>
+      <tr><th scope="row"><a href="https://github.com/CloakHQ/CloakBrowser">CloakBrowser</a></th><td><div class="chart" aria-hidden="true"><i class="range aalto" style="--from:98.2%;--to:99.1%"></i><i class="mark aalto" style="--at:98.5%"></i><i class="range keyrecs" style="--from:98.0%;--to:99.8%"></i><i class="mark keyrecs" style="--at:99.1%"></i></div></td><td>0.99</td><td>0.99</td></tr>
+      <tr><th scope="row"><a href="https://github.com/lsia/ksdsld">ksdsld</a> <small>No offset</small></th><td><div class="chart" aria-hidden="true"><i class="range aalto" style="--from:99.3%;--to:99.8%"></i><i class="mark aalto" style="--at:99.5%"></i><i class="range keyrecs" style="--from:98.4%;--to:99.6%"></i><i class="mark keyrecs" style="--at:99.1%"></i></div></td><td>1.00</td><td>0.99</td></tr>
+      <tr class=others><th scope="row">17 others, all 0.997 or higher <small><a href="https://github.com/arpan404/bumblebee">bumblebee</a>, <a href="https://github.com/ThisWasAryan/clack">clack</a>, <a href="https://github.com/evelaa123/cloakbrowser-human">cloakbrowser-human</a>, <a href="https://github.com/dougwithseismic/npm-definitely-not-a-robot">definitely-not-a-robot</a>, <a href="https://github.com/DedInc/emunium">emunium</a>, <a href="https://github.com/ulixee/hero">Hero</a>, <a href="https://github.com/Purgso/human-input">human-input 0.1.0</a>, <a href="https://github.com/luishacm/human-keyboard">human-keyboard</a>, <a href="https://github.com/konradschrein-star/human-kinematics">human-kinematics</a>, <a href="https://github.com/towa0/humaninput">humaninput</a>, <a href="https://github.com/totigm/humanjs">humanjs</a>, <a href="https://github.com/Lax3n/HumanTyping">HumanTyping</a>, <a href="https://github.com/Super-44/nothingtoseehere">nothingtoseehere</a>, <a href="https://github.com/force-adverse/puppeteer-humanize">puppeteer-humanize</a>, <a href="https://github.com/autoscrape-labs/pydoll">Pydoll</a>, <a href="https://github.com/Prentk1/typerr">typerr</a>, <a href="https://github.com/gba3124/typingnorm">typingnorm</a></small></th><td><div class="chart" aria-hidden="true"><i class="range aalto" style="--from:99.6%;--to:100.0%"></i><i class="mark aalto" style="--at:99.8%"></i><i class="range keyrecs" style="--from:98.5%;--to:100.0%"></i><i class="mark keyrecs" style="--at:99.5%"></i></div></td><td>1.00</td><td>1.00</td></tr>
+    <!-- /scores --></tbody>
+  </table>
+  <p class="note">Every generator typed the same 1,000 sentences from Aalto and 856 excerpts from KeyRecs. Lines are 95% intervals. Tools with a speed setting were told how fast the real person typed, and typos were off where that is possible. The versions are pinned in <a href="https://github.com/gsscala/humankeys/blob/main/benchmark/rivals.json">rivals.json</a>.</p>
+
+  <h3>What to keep in mind</h3>
+  <ul class="caveats">
+    <li>Aalto is the neutral test. It has 500 people from an unrelated study, who hold keys for less time and hesitate more between words than the people in our library. The same test tells real people of the two studies apart with a score of <!-- real_keyrecs_vs_aalto -->0.89<!-- /real_keyrecs_vs_aalto -->.</li>
+    <li>KeyRecs favors humankeys. The 25 people tested are not in its library, but they copied the same two texts. With new people and a new text, humankeys scored <!-- new_people_and_text -->0.59<!-- /new_people_and_text --> on average. That is a separate test, so don't compare it with the table.</li>
+    <li>A neural network that reads the typing key by key gives the same picture. On Aalto and KeyRecs it scored <!-- neural.humankeys.aalto -->0.80<!-- /neural.humankeys.aalto --> and <!-- neural.humankeys.keyrecs -->0.65<!-- /neural.humankeys.keyrecs --> for humankeys, <!-- neural.human.aalto -->0.51<!-- /neural.human.aalto --> and <!-- neural.human.keyrecs -->0.53<!-- /neural.human.keyrecs --> for another person, and at least <!-- neural.lowest_other.aalto -->0.97<!-- /neural.lowest_other.aalto --> and <!-- neural.lowest_other.keyrecs -->0.93<!-- /neural.lowest_other.keyrecs --> for the five other generators we tried.</li>
+    <li>A detector that sees pages of typing would do better than one that sees a single sentence.</li>
+    <li>Everything was copied English text without typos. We didn't test typos, other languages, or commercial bot detection, which also looks at far more than the keyboard.</li>
+  </ul>
+  <p class="after">You can <a href="https://github.com/gsscala/humankeys/tree/main/benchmark">rerun all of this or add a generator</a>.</p>
+</section>
+
+<section id="usage" class="usage">
+  <h2>Usage</h2>
+  <div class="row">
+    <div>
+      <pre><code>import humankeys
+
+typing = humankeys.generate("Hi, Ada", wpm=70, typos=1)
+for key, down, up in typing:
+    print(f"{key:10}{down:6.3f}{up:7.3f}")</code></pre>
+      <p>You get a list of keystrokes with times in seconds. <code>typing.duration</code> is the time until the last key is up. The package has no dependencies.</p>
+    </div>
+    <pre class="output"><samp>Shift      0.000  0.146
+H          0.085  0.252
+i          0.395  0.488
+,          0.601  0.683
+           0.740  0.833
+a          0.848  0.948
+Backspace  1.257  1.360
+Shift      1.778  1.925
+A          1.848  1.974
+d          2.012  2.163
+a          2.098  2.158</samp></pre>
+  </div>
+  <div class="row">
+    <div>
+      <h3>Press the keys</h3>
+      <p>humankeys only computes times. <code>events()</code> lists every press and release in order, for any tool that can do both separately. The names of the keys match Playwright's.</p>
+    </div>
+    <pre><code>start = time.perf_counter()
+for due, action, key in typing.events():
+    time.sleep(max(0, start + due - time.perf_counter()))
+    if action == "down":
+        page.keyboard.down(key)
+    else:
+        page.keyboard.up(key)</code></pre>
+  </div>
+  <div class="row">
+    <div>
+      <h3>Stay one person</h3>
+      <p>Some of the people almost never have two keys down at once, and one does for 60% of their keys. Keep the same person for a whole session. Without <code>wpm</code>, they type at their own speed.</p>
+    </div>
+    <pre><code>person = humankeys.choose_person(70)
+name = humankeys.generate("Ada Lovelace", person=person)
+city = humankeys.generate("London", person=person)</code></pre>
+  </div>
+  <p class="after">Pass a seeded <code>rng</code> for repeatable results. Characters that are not on a US keyboard are timed like other rare ones. The <a href="https://github.com/gsscala/humankeys#readme">README</a> has the rest, and the package is on <a href="https://pypi.org/project/humankeys/">PyPI</a>.</p>
+</section>
+
+<section class="ending">
+  <div>
+    <h2>Data and license</h2>
+    <p>The code is under the <a href="https://github.com/gsscala/humankeys/blob/main/LICENSE">MIT license</a>.</p>
+    <p>The recordings are adapted from Dias, Vitorino, Maia, Sousa and Praça, <a href="https://zenodo.org/records/7886743">KeyRecs: Keystroke Dynamics Dataset</a>, under <a href="https://creativecommons.org/licenses/by/4.0/">CC BY 4.0</a>.</p>
+    <p>The Aalto recordings are used only for testing and are not included. They are from Dhakal, Feit, Kristensson and Oulasvirta, <a href="https://doi.org/10.1145/3173574.3174220">Observations on Typing from 136 Million Keystrokes</a>, CHI 2018.</p>
+  </div>
+  <div>
+    <h2>Mouse movements</h2>
+    <p><a href="https://humanpath.gsscala.com/">humanpath</a> does the same for the mouse. It generates pointer paths from 3,000 real movements.</p>
+  </div>
+</section>
+</main>
+
+<footer>
+  <p>humankeys is made by <a href="https://github.com/gsscala">gsscala</a>.</p>
+  <p><a href="https://github.com/gsscala/humankeys">Source</a> <a href="https://github.com/gsscala/humankeys/issues">Issues</a> <a href="assets/fonts/OFL.txt">Font license</a></p>
+</footer>
+</body>
+</html>

@@ -1,0 +1,24 @@
+<!doctype html>
+<meta charset="utf-8">
+<title>Source of og.png</title>
+<link rel="stylesheet" href="../style.css">
+<style>
+  body { width: 1200px; height: 630px; padding: 52px 0 0 64px; background: var(--yellow); overflow: hidden; }
+  h1 { margin: 22px 0 40px; font-size: 92px; }
+  .strip { --second: 560px; --lane-height: 21px; height: calc(10 * var(--lane-height)); }
+  .roll { margin: 0; }
+</style>
+<svg width="0" height="0" class="icons"><symbol id="shift" viewBox="0 0 16 16"><path d="M8 2 2.5 8.200H5.500V13.500H10.500V8.200H13.500Z"/></symbol></svg>
+<p class="name">humankeys</p>
+<h1>Human-like typing, made from real keystrokes</h1>
+<div class="strip"><div class="roll"></div></div>
+<script type="module">
+  import { Rng, decodeLibrary, generate } from "../humankeys.js";
+  import { rollHtml } from "../roll.js";
+  import { seeded } from "./seeded.mjs";
+  const file = await fetch("../assets/typing.bin");
+  const people = await decodeLibrary(await file.arrayBuffer());
+  const rng = new Rng(seeded(11));
+  const { strokes } = generate(people, "Sounds good. See you", { wpm: 90, rng });
+  document.querySelector(".roll").innerHTML = rollHtml(strokes);
+</script>

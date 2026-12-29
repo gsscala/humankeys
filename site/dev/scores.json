@@ -1,0 +1,209 @@
+{
+  "real_keyrecs_vs_aalto": 0.89,
+  "generators": [
+    {
+      "id": "human",
+      "name": "Another real person",
+      "kind": "person",
+      "keyrecs": [0.601, 0.493, 0.723],
+      "aalto": [0.496, 0.469, 0.522]
+    },
+    {
+      "id": "humankeys",
+      "name": "humankeys",
+      "kind": "ours",
+      "keyrecs": [0.691, 0.618, 0.748],
+      "aalto": [0.838, 0.815, 0.854]
+    },
+    {
+      "id": "human-input-0.2",
+      "name": "human-input 0.2.0",
+      "url": "https://github.com/gsscala/human-input",
+      "keyrecs": [0.986, 0.977, 0.993],
+      "aalto": [0.983, 0.977, 0.988]
+    },
+    {
+      "id": "ksdsld-nshistogram",
+      "name": "ksdsld",
+      "url": "https://github.com/lsia/ksdsld",
+      "keyrecs": [0.984, 0.978, 0.99],
+      "aalto": [0.989, 0.986, 0.992],
+      "note": "Per-session offset"
+    },
+    {
+      "id": "humantype",
+      "name": "humantype",
+      "url": "https://github.com/namaygupta/humantype",
+      "keyrecs": [0.993, 0.986, 0.998],
+      "aalto": [0.989, 0.985, 0.992]
+    },
+    {
+      "id": "myuri",
+      "name": "Myuri",
+      "url": "https://github.com/JWriter20/Myuri",
+      "note": "Used by Camoufox",
+      "keyrecs": [0.99, 0.985, 0.994],
+      "aalto": [0.99, 0.986, 0.993]
+    },
+    {
+      "id": "CloakBrowser",
+      "name": "CloakBrowser",
+      "url": "https://github.com/CloakHQ/CloakBrowser",
+      "keyrecs": [0.995, 0.989, 0.999],
+      "aalto": [0.992, 0.99, 0.995]
+    },
+    {
+      "id": "ksdsld-histogram",
+      "name": "ksdsld",
+      "url": "https://github.com/lsia/ksdsld",
+      "note": "No offset",
+      "keyrecs": [0.995, 0.991, 0.998],
+      "aalto": [0.997, 0.996, 0.999]
+    },
+    {
+      "id": "HumanTyping",
+      "name": "HumanTyping",
+      "url": "https://github.com/Lax3n/HumanTyping",
+      "grouped": true,
+      "keyrecs": [1.0, 1.0, 1.0],
+      "aalto": [1.0, 1.0, 1.0]
+    },
+    {
+      "id": "clack",
+      "name": "clack",
+      "url": "https://github.com/ThisWasAryan/clack",
+      "grouped": true,
+      "keyrecs": [1.0, 1.0, 1.0],
+      "aalto": [1.0, 1.0, 1.0]
+    },
+    {
+      "id": "cloakbrowser-human",
+      "name": "cloakbrowser-human",
+      "url": "https://github.com/evelaa123/cloakbrowser-human",
+      "grouped": true,
+      "keyrecs": [1.0, 1.0, 1.0],
+      "aalto": [1.0, 1.0, 1.0]
+    },
+    {
+      "id": "bumblebee",
+      "name": "bumblebee",
+      "url": "https://github.com/arpan404/bumblebee",
+      "grouped": true,
+      "keyrecs": [1.0, 1.0, 1.0],
+      "aalto": [1.0, 1.0, 1.0]
+    },
+    {
+      "id": "emunium",
+      "name": "emunium",
+      "url": "https://github.com/DedInc/emunium",
+      "grouped": true,
+      "keyrecs": [1.0, 1.0, 1.0],
+      "aalto": [1.0, 1.0, 1.0]
+    },
+    {
+      "id": "hero",
+      "name": "Hero",
+      "url": "https://github.com/ulixee/hero",
+      "grouped": true,
+      "keyrecs": [1.0, 1.0, 1.0],
+      "aalto": [1.0, 1.0, 1.0]
+    },
+    {
+      "id": "definitely-not-a-robot",
+      "name": "definitely-not-a-robot",
+      "url": "https://github.com/dougwithseismic/npm-definitely-not-a-robot",
+      "grouped": true,
+      "keyrecs": [0.999, 0.998, 1.0],
+      "aalto": [0.999, 0.998, 1.0]
+    },
+    {
+      "id": "human-input-0.1",
+      "name": "human-input 0.1.0",
+      "url": "https://github.com/Purgso/human-input",
+      "grouped": true,
+      "keyrecs": [1.0, 0.999, 1.0],
+      "aalto": [1.0, 0.999, 1.0]
+    },
+    {
+      "id": "human-keyboard",
+      "name": "human-keyboard",
+      "url": "https://github.com/luishacm/human-keyboard",
+      "grouped": true,
+      "keyrecs": [1.0, 1.0, 1.0],
+      "aalto": [1.0, 1.0, 1.0]
+    },
+    {
+      "id": "human-kinematics",
+      "name": "human-kinematics",
+      "url": "https://github.com/konradschrein-star/human-kinematics",
+      "grouped": true,
+      "keyrecs": [1.0, 0.999, 1.0],
+      "aalto": [0.999, 0.998, 1.0]
+    },
+    {
+      "id": "humanjs",
+      "name": "humanjs",
+      "url": "https://github.com/totigm/humanjs",
+      "grouped": true,
+      "keyrecs": [1.0, 1.0, 1.0],
+      "aalto": [1.0, 1.0, 1.0]
+    },
+    {
+      "id": "humaninput",
+      "name": "humaninput",
+      "url": "https://github.com/towa0/humaninput",
+      "grouped": true,
+      "keyrecs": [0.999, 0.997, 1.0],
+      "aalto": [1.0, 0.999, 1.0]
+    },
+    {
+      "id": "nothingtoseehere",
+      "name": "nothingtoseehere",
+      "url": "https://github.com/Super-44/nothingtoseehere",
+      "grouped": true,
+      "keyrecs": [0.999, 0.998, 1.0],
+      "aalto": [1.0, 0.999, 1.0]
+    },
+    {
+      "id": "puppeteer-humanize",
+      "name": "puppeteer-humanize",
+      "url": "https://github.com/force-adverse/puppeteer-humanize",
+      "grouped": true,
+      "keyrecs": [1.0, 1.0, 1.0],
+      "aalto": [1.0, 1.0, 1.0]
+    },
+    {
+      "id": "typerr",
+      "name": "typerr",
+      "url": "https://github.com/Prentk1/typerr",
+      "grouped": true,
+      "keyrecs": [1.0, 1.0, 1.0],
+      "aalto": [1.0, 1.0, 1.0]
+    },
+    {
+      "id": "pydoll",
+      "name": "Pydoll",
+      "url": "https://github.com/autoscrape-labs/pydoll",
+      "grouped": true,
+      "keyrecs": [1.0, 1.0, 1.0],
+      "aalto": [1.0, 1.0, 1.0]
+    },
+    {
+      "id": "typingnorm",
+      "name": "typingnorm",
+      "url": "https://github.com/gba3124/typingnorm",
+      "grouped": true,
+      "keyrecs": [0.997, 0.992, 1.0],
+      "aalto": [0.999, 0.998, 1.0]
+    }
+  ],
+  "neural": {
+    "humankeys.aalto": 0.80,
+    "humankeys.keyrecs": 0.65,
+    "human.aalto": 0.51,
+    "human.keyrecs": 0.53,
+    "lowest_other.aalto": 0.97,
+    "lowest_other.keyrecs": 0.93
+  },
+  "new_people_and_text": 0.59
+}
