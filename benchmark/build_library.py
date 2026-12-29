@@ -36,6 +36,8 @@ KEYS = (
 LONGEST = 4.0  # Seconds. Longer gaps are breaks, not typing.
 EFFECT_SCALE = 100
 SLIP_LETTERS = {kind: letter for letter, kind in SLIP_KINDS.items()}
+LONGEST_HOLD = 0.5  # Seconds. For anything longer, the release was recorded late.
+LONGEST_CHORD = 1.0  # Seconds that Shift was down for one character.
 LONGEST_SLIP = 8  # Characters deleted at once.
 MINIMUM = 1000  # Keystrokes per person.
 
@@ -166,6 +168,36 @@ def classify_slip(deleted: str, meant: str) -> str | None:
     return "wrong"
 
 
+def without_late_releases(typist: Typist) -> Typist:
+    """Replace holds that are too long to be true with the last plausible one.
+
+    In about one of 400 keystrokes, the release was recorded up to five seconds late,
+    while the person typed on.
+    """
+
+    def plausible(holds: list[float]) -> list[float]:
+        last = next((hold for hold in holds if hold <= LONGEST_HOLD), LONGEST_HOLD)
+        fixed = []
+        for hold in holds:
+            last = hold if hold <= LONGEST_HOLD else last
+            fixed.append(last)
+        return fixed
+
+    holds = plausible([row.hold for row in typist.typed])
+    presses = iter(plausible([hold for slip in typist.slips for hold in slip.holds]))
+    return Typist(
+        [
+            row._replace(hold=hold)
+            for row, hold in zip(typist.typed, holds, strict=True)
+        ],
+        [chord for chord in typist.shifts if sum(chord) <= LONGEST_CHORD],
+        [
+            slip._replace(holds=[next(presses) for _ in slip.holds])
+            for slip in typist.slips
+        ],
+    )
+
+
 def pair_effects(typists: list[Typist], measure: str) -> np.ndarray:
     """Average log time per pair of keys, relative to each person's own average.
 
@@ -225,7 +257,7 @@ def build(recordings: dict[int, list[list[Keystroke]]]) -> bytes:
             typists.append(
                 Typist(typed, shifts, [s for run in runs for s in slips(run)])
             )
-    return encode(typists)
+    return encode([without_late_releases(typist) for typist in typists])
 
 
 def encode(typists: list[Typist]) -> bytes:

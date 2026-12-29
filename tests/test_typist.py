@@ -48,6 +48,16 @@ def test_types_the_text(wpm, typos):
         assert replay(typing) == TEXT
 
 
+def test_no_key_is_held_for_ages():
+    for person in load_library():
+        assert max(person.holds) <= 0.5
+        assert max(sum(chord) for chord in person.shifts) <= 1
+        assert all(max(slip.holds) <= 0.5 for slip in person.slips)
+    for seed in range(300):
+        typing = humankeys.generate("See you at 7?", wpm=80, rng=random.Random(seed))
+        assert all(up - down < 1.5 for _, down, up in typing)
+
+
 @pytest.mark.parametrize(
     "text", ["", "a", "A", " ", "\n", "aa", "AA", "É", "日本語", "🙂"]
 )

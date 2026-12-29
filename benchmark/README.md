@@ -80,5 +80,13 @@ of the dataset and returns a callable that maps a task (`text`, `wpm`, `user`) t
 uv run benchmark/build_library.py benchmark/work/free-text.csv
 ```
 
-This reproduces `typing.bin` exactly. A quarter of the participants are left out of it and
-used only for the benchmark.
+This reproduces the recordings in `typing.bin` exactly. The average times per pair of keys
+can differ slightly, because the file keeps those from before late key releases were
+removed in 0.1.1. A quarter of the participants are left out of it and used only for the
+benchmark.
+
+## Notes on the comparison
+
+ksdsld is written in C#, so we ported its method to Python. Some tools can't be told a speed.
+Correcting everyone's average speed changed no score by more than 0.02. All texts were
+English and typed without typos.
