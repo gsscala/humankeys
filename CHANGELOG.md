@@ -1,5 +1,12 @@
 # Changelog
 
+## 0.1.1
+
+- Keys are no longer held for seconds at a time. In about one of 400 recorded keystrokes,
+  the release had been recorded too late. In a sentence of 49 characters, that showed up 6%
+  of the time.
+- Results for a given seed can differ from 0.1.0.
+
 ## 0.1.0
 
 First release.

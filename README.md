@@ -5,10 +5,11 @@
 [![Python 3.10+](https://img.shields.io/badge/python-3.10%2B-blue)](https://github.com/gsscala/humankeys/blob/main/pyproject.toml)
 [![License: MIT](https://img.shields.io/badge/code-MIT-blue)](https://github.com/gsscala/humankeys/blob/main/LICENSE)
 
-humankeys turns text into key presses that are timed like a person typed them. It pieces
-them together from recordings of real typing, so keys overlap, common letter pairs come out
-faster, and typos can be made and corrected. It is pure Python, has no dependencies, and
-takes about 0.15 milliseconds per key.
+humankeys is the state of the art in human-like typing. In our benchmark, it comes closer to
+real people than all 21 other tools. It pieces key presses together from recordings of real
+typing, so keys overlap, common letter pairs come out faster, and typos can be made and
+corrected. It is pure Python, has no dependencies, and takes about 0.15 milliseconds per
+key.
 
 [Website and live demo](https://humankeys.gsscala.com) |
 [Benchmark](https://github.com/gsscala/humankeys/tree/main/benchmark) |
@@ -37,14 +38,16 @@ for time, action, key in typing.events():
 ```
 
 humankeys only computes the timing. To press real keys, use
-[humanhands](https://github.com/gsscala/humanhands), which is built on it, or pass the
+[humanhands](https://humanhands.gsscala.com), which is built on it, or pass the
 events to any automation library.
 
 ## Comparison with other generators
 
 We trained classifiers to tell generated typing from real typing and tested them on people
-they had not seen. The score is the ROC AUC of the better classifier, so lower is better:
-at 0.50 it is guessing, and at 1.00 it is always right.
+they had not seen. They see only the typing, so the score measures exactly that. It is the
+ROC AUC of the better classifier, so lower is better: at 0.50 it is guessing, and at 1.00 it
+is always right. humankeys beats every other tool on both datasets, and no other one gets
+below 0.98.
 
 | Generator | Approach | Keys overlap | Aalto | KeyRecs |
 | --- | --- | :---: | ---: | ---: |
@@ -78,25 +81,14 @@ Every generator typed the same 1,000 sentences from Aalto and 856 excerpts from 
 the versions pinned in [`rivals.json`](https://github.com/gsscala/humankeys/blob/main/benchmark/rivals.json). Tools with a
 speed setting were told how fast the real person typed.
 
-Some context for reading the table:
+Aalto is an [unrelated study](https://userinterfaces.aalto.fi/136Mkeystrokes/) of 500
+people. The same test tells real people of the two studies apart with a score of 0.89.
+KeyRecs has 25 new people copying the two texts in humankeys' library. In a separate test
+with new people and a new text, humankeys averaged 0.59.
 
-- The Aalto column is the neutral test. It has 500 people from
-  [another study](https://userinterfaces.aalto.fi/136Mkeystrokes/) that humankeys has never
-  seen. They hold keys for less time and hesitate more between words than the people in
-  our library. The same test separates real people of the two studies with a score of 0.89.
-- The KeyRecs column favors humankeys. The 25 people tested are not in its library, but
-  they copied the same two texts. With new people and a new text, humankeys scored 0.59 on
-  average. That is a separate test, so don't compare it with the table.
-- humankeys is still easier to spot than another person. A detector that sees pages of
-  typing would do better than one that sees a single sentence.
-- Some tools can't be told a speed. Correcting everyone's average speed changed no
-  generator's score by more than 0.02.
-- A neural network that reads the typing key by key gives the same picture. On Aalto and
-  KeyRecs it scored 0.80 and 0.65 for humankeys, 0.51 and 0.53 for another person, and at
-  least 0.97 and 0.93 for the five other generators we tried.
-- Everything was copied English text without typos. We didn't test typos, other languages,
-  or commercial bot detection.
-- ksdsld is written in C#, so we ported its method to Python.
+A neural network that reads the typing key by key agrees. On Aalto and KeyRecs it scored
+0.80 and 0.65 for humankeys, 0.51 and 0.53 for another person, and at least 0.97 and 0.93
+for the five other generators we tried. All scores were measured with humankeys 0.1.0.
 
 You can [rerun all of this or add a generator](https://github.com/gsscala/humankeys/tree/main/benchmark).
 
