@@ -1,0 +1,112 @@
+{
+  "HumanTyping": {
+    "url": "https://github.com/Lax3n/HumanTyping",
+    "commit": "db142362206f46b9a9d0c2687c88ab4105b9b9d1",
+    "licence": "MIT"
+  },
+  "humantype": {
+    "url": "https://github.com/namaygupta/humantype",
+    "commit": "85fa2ad49e643426e15beb2fe3daa1dc802c2d88",
+    "licence": "MIT"
+  },
+  "human-keyboard": {
+    "url": "https://github.com/luishacm/human-keyboard",
+    "commit": "2527b9089ba5795cafd4693b97944264cc65acca",
+    "licence": "MIT"
+  },
+  "humaninput": {
+    "url": "https://github.com/towa0/humaninput",
+    "commit": "cabb7b9e944b058dc2649d1812a3482785601b0f",
+    "licence": "MIT"
+  },
+  "clack": {
+    "url": "https://github.com/ThisWasAryan/clack",
+    "commit": "e67d41e235ee1578d5c88017c9eb68c37322a984",
+    "licence": "MIT"
+  },
+  "cloakbrowser-human": {
+    "url": "https://github.com/evelaa123/cloakbrowser-human",
+    "commit": "86458b25b756a98d5e5fa614cde72fccb7dbc38d",
+    "licence": "MIT"
+  },
+  "CloakBrowser": {
+    "url": "https://github.com/CloakHQ/CloakBrowser",
+    "commit": "7d79a59ed496c1bc5c3769ecb2fe897c2547267a",
+    "licence": "MIT"
+  },
+  "human-kinematics": {
+    "url": "https://github.com/konradschrein-star/human-kinematics",
+    "commit": "1177cbc57d0b814dc47c3c7065c406b85e98807a",
+    "licence": "PolyForm-Noncommercial-1.0.0"
+  },
+  "typerr": {
+    "url": "https://github.com/Prentk1/typerr",
+    "commit": "9d52163bd2eda790ed92be6aca38bb0e331dbee7",
+    "licence": "MIT"
+  },
+  "typingnorm": {
+    "url": "https://github.com/gba3124/typingnorm",
+    "commit": "d6c6173552b2002499f9575e8771174598487be7",
+    "licence": "MIT"
+  },
+  "ksdsld": {
+    "url": "https://github.com/lsia/ksdsld",
+    "commit": "1fdc0e641a4ca6f817c8417a2c69bb1f1b747b14",
+    "licence": "GPL-3.0"
+  },
+  "human-input-0.1": {
+    "url": "https://github.com/Purgso/human-input",
+    "commit": "a55e8676dae4926123bf7b451940422c79a6128c",
+    "licence": "MIT"
+  },
+  "human-input-0.2": {
+    "url": "https://github.com/gsscala/human-input",
+    "commit": "d4b1d08c8b0e205d7838810f5202f44a40d107b1",
+    "licence": "MIT"
+  },
+  "nothingtoseehere": {
+    "url": "https://github.com/Super-44/nothingtoseehere",
+    "commit": "8f95b91ab5501303f22097dffa35020a4a77a0c2",
+    "licence": "Apache-2.0"
+  },
+  "bumblebee": {
+    "url": "https://github.com/arpan404/bumblebee",
+    "commit": "5f77f594028617b6e2aaeca86cfa6c17d3c3ba01",
+    "licence": "MIT"
+  },
+  "pydoll": {
+    "url": "https://github.com/autoscrape-labs/pydoll",
+    "commit": "c9b6e6c5cd145cd11519f37f6e4a41309f7ef8f1",
+    "licence": "MIT"
+  },
+  "myuri": {
+    "url": "https://github.com/JWriter20/Myuri",
+    "commit": "59d3fc94346478c24b3e243fba5916ab2285c114",
+    "licence": "LGPL-3.0"
+  },
+  "emunium": {
+    "url": "https://github.com/DedInc/emunium",
+    "commit": "8bf9868a59d949082b16ae531e38b8924d996de2",
+    "licence": "MIT"
+  },
+  "puppeteer-humanize": {
+    "url": "https://github.com/force-adverse/puppeteer-humanize",
+    "commit": "7670eb073dfe6dcd2f5522079f2f110f0e6d6c6d",
+    "licence": "MIT"
+  },
+  "definitely-not-a-robot": {
+    "url": "https://github.com/dougwithseismic/npm-definitely-not-a-robot",
+    "commit": "5f2166ac2f2e56e6ee5110506e58184a7da8bdf7",
+    "licence": "MIT"
+  },
+  "humanjs": {
+    "url": "https://github.com/totigm/humanjs",
+    "commit": "d8f64261c076e46f75f83186b59ef2f0c5872eb3",
+    "licence": "MIT"
+  },
+  "hero": {
+    "url": "https://github.com/ulixee/hero",
+    "commit": "9f89f92c1f7ff2a10537e8a5ca03454d1c0f6689",
+    "licence": "MIT"
+  }
+}

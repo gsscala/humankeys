@@ -1,0 +1,6 @@
+src/humankeys/data/typing.bin is licensed under CC BY 4.0
+(https://creativecommons.org/licenses/by/4.0/), not under the MIT license.
+
+It is a selection of keystroke timings and corrected typos, rounded to milliseconds, from:
+Dias, Vitorino, Maia, Sousa, and Praça, "KeyRecs: Keystroke Dynamics Dataset",
+https://zenodo.org/records/7886743

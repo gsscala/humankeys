@@ -1,0 +1,9 @@
+# Dependencies of the compared generators. The JavaScript ones are installed by
+# fetch_rivals.py. pydoll needs aiofiles, aiohttp, pydantic and websockets.
+aiofiles
+aiohttp
+numpy
+pydantic
+scipy
+typing_extensions
+websockets
